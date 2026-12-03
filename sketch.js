@@ -9,14 +9,23 @@
    The "drawn by hand" look comes from three tricks:
      1. every shape is a list of points that get nudged by a smooth wobble
      2. the colour wash is drawn a hair off the ink outline
-     3. a faint second pencil pass sits behind the ink, and the wobble
-        re-rolls ~6x a second so the lines gently "boil"
+     3. a faint second pencil pass sits behind the ink
+   The lines are wobbly in shape but stand still (no "boiling").
+
+   Each cat is the same loaf-shaped illustration, recoloured from
+   BREED_COATS in breed-colors.js. Handy URLs while tweaking colours:
+     ?breeds=siam,beng,bomb   pick the three cats on the counter
+     ?gallery                 show every breed at once
    ────────────────────────────────────────────────────────────── */
 
 const FIXED = new URLSearchParams(location.search).has('fixed');
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const M = REDUCED ? 0 : 1;                       // motion multiplier
+const M = REDUCED ? 0 : 1;                       // motion multiplier (sign flip, hover, hearts)
+const IDLE = 0;                                  // idle motion (clouds, rain, steam, sway); set to M to bring it back
+const PARAMS = new URLSearchParams(location.search);
+const GALLERY = PARAMS.has('gallery');
+const CAT_NAMES = ['Mochi', 'Biscuit', 'Soot', 'Pudding', 'Miso', 'Tofu', 'Clover', 'Bean', 'Noodle', 'Pebble'];
 
 const INK = '#4A2F29';
 const C = {
@@ -49,13 +58,13 @@ function setup() {
   if (FIXED) cnv.parent('stage');
 
   frameRate(30);
+  if (GALLERY) document.querySelectorAll('.overlay, .hud').forEach(el => { el.hidden = true; el.style.display = 'none'; });
   buildGrain();
 
-  cats = [
-    { name: 'Mochi',   fur: '#F4E3C3', patch: '#E3C08F', light: '#FFF6E6', stripe: null,      slot: -1, phase: 0.4 },
-    { name: 'Biscuit', fur: '#F0A55C', patch: null,      light: '#FBDDB5', stripe: '#C9702F', slot: 0,  phase: 2.2 },
-    { name: 'Soot',    fur: '#A9AFC0', patch: null,      light: '#E8EAF0', stripe: null,      slot: 1,  phase: 4.1 }
-  ].map(c => ({ ...c, earIn: '#F2B8B0', x: 0, y: 135, size: 1, hover: 0, bounce: 0, happyUntil: 0 }));
+  // Placeholder until the matching engine exists: three random breeds
+  // (or the ones named in ?breeds=…). The game can swap them with setCatBreeds().
+  const asked = (PARAMS.get('breeds') || '').split(',').map(s => s.trim()).filter(Boolean);
+  setCatBreeds(asked.length ? asked : shuffleIds(BREED_IDS.slice()).slice(0, 3));
 
   for (let i = 0; i < 40; i++) drops.push({ x: random(), y: random(), v: random(0.6, 1.2) });
 
@@ -69,7 +78,7 @@ function windowResized() {
 
 // Paper grain: a transparent layer of tiny brown speckles, drawn over everything.
 function buildGrain() {
-  if (grain) grain.remove();
+  if (grain) { try { grain.remove(); } catch (e) { /* p5 can throw here on resize; safe to ignore */ } }
   grain = createGraphics(width, height);
   grain.pixelDensity(1);
   grain.loadPixels();
@@ -85,7 +94,9 @@ function buildGrain() {
 function draw() {
   const t = millis() / 1000;
   shapeId = 0;                                              // keeps each shape's wobble stable between frames
-  boilT = REDUCED ? 0 : floor(millis() / 170) * 0.8;        // jumps ~6x/second = hand-drawn "boil"
+  boilT = 0;                                                // static lines (no boil)
+
+  if (GALLERY) return drawGallery();
 
   layout();
   updateSign();
@@ -291,7 +302,7 @@ function drawWindow(t) {
   clipTo(glass);
   noStroke();
   fill(255, 255, 255, 190);
-  const drift = (t * 6 * M) % 300;
+  const drift = (t * 6 * IDLE) % 300;
   [[-60, -300], [60, -240]].forEach(([ox, oy], i) => {
     const x = wx + ox + ((drift + i * 140) % 300) - 150;
     ellipse(x, oy, 90, 32); ellipse(x + 24, oy - 14, 56, 34); ellipse(x - 26, oy - 6, 50, 26);
@@ -315,7 +326,7 @@ function drawWindow(t) {
   // sill and a little plant
   ink(rrectPath(wx - 142, base + 2, 284, 24, 8), C.wood);
   ink(polyPath([[wx - 64, base + 2], [wx - 52, base - 32], [wx - 20, base - 32], [wx - 8, base + 2]]), C.terracotta, { w: 2.2 });
-  const sway = sin(t * 1.2) * 0.05 * M;
+  const sway = sin(t * 1.2) * 0.05 * IDLE;
   [[-0.5, 0], [0.4, 0], [0, -6]].forEach(([r, dy], i) => {
     ink(ellipsePath(wx - 36 + r * 20, base - 56 + dy, 18, 46, 16, r + sway), i === 2 ? C.sageDeep : C.sage, { w: 2.2 });
   });
@@ -346,7 +357,7 @@ function drawShelf(t) {
   ink(rrectPath(x0 + 128, y2 - 46, 52, 46, 12), C.tealDeep, { w: 2.4 });                   // mug
   for (let i = 0; i < 2; i++) {
     const pts = [];
-    for (let k = 0; k <= 8; k++) pts.push([x0 + 144 + i * 20 + sin(t * 2 * M + k * 0.9 + i) * 5, y2 - 54 - k * 7]);
+    for (let k = 0; k <= 8; k++) pts.push([x0 + 144 + i * 20 + sin(t * 2 * IDLE + k * 0.9 + i) * 5, y2 - 54 - k * 7]);
     ink(pts, null, { open: true, w: 2, inkAlpha: 90, amp: 0.6 });
   }
 }
@@ -377,7 +388,7 @@ function drawDoor(t) {
   stroke(255, 255, 255, 170 * (1 - sign.openAmt));
   strokeWeight(2);
   drops.forEach(d => {
-    const f = (d.y + (millis() / 1000) * d.v * 0.6 * M) % 1;
+    const f = (d.y + (millis() / 1000) * d.v * 0.6 * IDLE) % 1;
     const px = -70 + d.x * 140 + f * 14, py = -340 + f * 170;
     line(px, py, px - 3, py - 12);
   });
@@ -419,7 +430,7 @@ function drawSign(t) {
   const c = cos(theta);
   const side = c >= 0 ? 'closed' : 'open';
   const flipping = sign.state === 'flipping';
-  const swing = (sin(t * 2.2) * 0.022 + (flipping ? sin(prog * PI * 3) * 0.06 : 0)) * M;
+  const swing = (flipping ? sin(prog * PI * 3) * 0.06 : 0) * M;   // only swings while flipping
   const lift = flipping ? -10 * sin(prog * PI) : 0;
 
   ink(ellipsePath(0, -200, 11, 11, 10), C.mustard, { w: 2 });          // hook
@@ -479,11 +490,20 @@ function arcPath(x, y, r, a0, a1, n = 8) {
   return pts;
 }
 
+// Spots, stripes and patches sit at fixed spots on the loaf so every cat of a breed looks the same.
+const SPOTS = [[-46, -92, 14, 10], [-22, -102, 11, 8], [24, -100, 12, 9], [48, -88, 14, 10],
+               [-62, -62, 12, 9], [62, -60, 12, 9], [-50, -36, 13, 9], [52, -34, 13, 9], [-30, -78, 9, 7], [32, -76, 9, 7]];
+
 function drawCat(c, t) {
+  const coat = c.coat;
   const now = millis() / 1000;
   const happy = c.hover > 0.5 || now < c.happyUntil;
   const hop = 14 * c.bounce * abs(sin(t * 16)) * M;
   const k = c.size * (1 + 0.04 * c.hover);
+  const pointed = coat.pattern === 'pointed';
+  const faceInk = coat.dark ? C.cream : INK;                        // mouth / whisker colour
+  const earIn = coat.earIn || '#F2B8B0';
+  const markAlpha = col => { const m = color(col); m.setAlpha(225); return m; };
 
   push();
   translate(c.x, c.y - hop);
@@ -492,59 +512,160 @@ function drawCat(c, t) {
   noStroke(); fill(107, 74, 62, 36);
   ellipse(0, 4, 150, 16);                                           // shadow
 
-  ink(ellipsePath(84, -40, 30, 70, 16, 0.35 + sin(t * 1.7 + c.phase) * 0.18 * M), c.fur);   // tail
+  // tail (pointed and van cats have a coloured tail)
+  const tailCol = coat.tail || (pointed ? coat.mark : coat.fur);
+  ink(ellipsePath(84, -40, 30, 70, 16, 0.35), tailCol);
+  if (coat.pattern === 'tabby') {
+    [[78, -64, 92, -60], [80, -46, 96, -42], [80, -28, 94, -24]].forEach(([a, b, d, e]) =>
+      ink([[a, b], [d, e]], null, { open: true, w: 3, col: coat.mark, amp: 0.4 }));
+  }
 
-  const perk = c.hover * 6;                                         // ears
+  // ears: perk up on hover; folds sit low, big ears stand tall
+  const perk = c.hover * 6;
+  const earCol = pointed || coat.pattern === 'van' ? coat.mark : coat.fur;
   [-1, 1].forEach(s => {
-    ink(polyPath([[s * 74, -92], [s * 62, -150 - perk], [s * 22, -110]], 12), c.fur, { amp: 1.1 });
-    ink(polyPath([[s * 62, -104], [s * 58, -134 - perk], [s * 40, -112]], 12), c.earIn, { line: false });
+    if (coat.ears === 'fold') {
+      ink(polyPath([[s * 70, -96], [s * 58, -124 - perk], [s * 30, -112]], 12), earCol, { amp: 1.1 });
+      ink(polyPath([[s * 60, -122 - perk], [s * 44, -110], [s * 60, -106]], 10), earCol, { w: 2, amp: 0.6 });
+      return;
+    }
+    const tall = coat.ears === 'big' ? 14 : 0;
+    const tipX = coat.ears === 'curl' ? s * 72 : s * 62;
+    ink(polyPath([[s * 74, -92], [tipX, -150 - tall - perk], [s * 22, -110]], 12), earCol, { amp: 1.1 });
+    ink(polyPath([[s * 62, -104], [tipX - s * 4, -134 - tall - perk], [s * 40, -112]], 12), earIn, { line: false });
+    if (coat.ears === 'curl') ink(arcPath(tipX + s * 4, -148 - tall - perk, 6, s > 0 ? PI : 0, s > 0 ? TWO_PI : PI, 6), null, { open: true, w: 2.4, amp: 0.4 });
   });
 
-  ink(ellipsePath(0, -58, 160, 118, 34), c.fur);                    // body (the head is part of it)
-  if (c.patch) {
-    ink(ellipsePath(-38, -88, 56, 40, 18, -0.3), c.patch, { line: false });
-    ink(ellipsePath(52, -50, 38, 30, 14), c.patch, { line: false });
+  ink(ellipsePath(0, -58, 160, 118, 34), coat.fur);                 // body (the head is part of it)
+
+  // markings
+  switch (coat.pattern) {
+    case 'patched':
+      ink(ellipsePath(-38, -88, 56, 40, 18, -0.3), markAlpha(coat.mark), { line: false });
+      ink(ellipsePath(52, -50, 38, 30, 14), markAlpha(coat.mark2 || coat.mark), { line: false });
+      if (coat.mark2) ink(ellipsePath(30, -98, 30, 22, 12, 0.4), markAlpha(coat.mark2), { line: false });
+      break;
+    case 'tortie':
+      [[-40, -90, 50, 34, -0.3], [44, -92, 40, 30, 0.4], [-56, -50, 34, 40, 0.2], [56, -48, 36, 30, 0]].forEach(([x, y, w, h, r]) =>
+        ink(ellipsePath(x, y, w, h, 16, r), markAlpha(coat.mark), { line: false }));
+      [[-12, -104, 30, 18, 0.2], [26, -64, 26, 20, 0], [-36, -66, 22, 16, 0.5]].forEach(([x, y, w, h, r]) =>
+        ink(ellipsePath(x, y, w, h, 14, r), markAlpha(coat.mark2), { line: false }));
+      break;
+    case 'van':                                                     // colour only on top of the head
+      ink(ellipsePath(-30, -104, 44, 22, 16, -0.2), markAlpha(coat.mark), { line: false });
+      ink(ellipsePath(30, -104, 44, 22, 16, 0.2), markAlpha(coat.mark), { line: false });
+      break;
+    case 'spotted':
+      SPOTS.forEach(([x, y, w, h]) => ink(ellipsePath(x, y, w, h, 10), markAlpha(coat.mark), { line: false }));
+      break;
   }
-  ink(ellipsePath(0, -30, 100, 54, 22), c.light, { line: false });  // belly
-  if (c.stripe) {
+
+  ink(ellipsePath(0, -30, 100, 54, 22), coat.light, { line: false }); // belly
+
+  if (pointed) {                                                    // soft dark mask over the face
+    const mask = color(coat.mark); mask.setAlpha(150);
+    ink(ellipsePath(0, -64, 104, 50, 22), mask, { line: false });
+    mask.setAlpha(200);
+    ink(ellipsePath(0, -58, 46, 26, 16), mask, { line: false });
+  }
+
+  if (coat.pattern === 'tabby' || coat.pattern === 'spotted') {    // forehead "M"
     [[0, -116, 0, -102], [-14, -114, -12, -102], [14, -114, 12, -102]].forEach(([a, b, d, e]) =>
-      ink([[a, b], [d, e]], null, { open: true, w: 3, col: c.stripe, amp: 0.6 }));
+      ink([[a, b], [d, e]], null, { open: true, w: 3, col: coat.mark, amp: 0.4 }));
+  }
+  if (coat.pattern === 'tabby') {                                   // cheek stripes
     [[-74, -70, -60, -66], [-74, -56, -60, -54], [74, -70, 60, -66], [74, -56, 60, -54]].forEach(([a, b, d, e]) =>
-      ink([[a, b], [d, e]], null, { open: true, w: 3, col: c.stripe, amp: 0.6 }));
+      ink([[a, b], [d, e]], null, { open: true, w: 3, col: coat.mark, amp: 0.4 }));
+  }
+  if (coat.pattern === 'hairless') {                                // little forehead wrinkles
+    [-108, -100].forEach((y, i) =>
+      ink(arcPath(0, y + 30, 30 - i * 6, PI * 1.25, PI * 1.75, 8), null, { open: true, w: 2, col: coat.mark, amp: 0.3 }));
   }
 
+  const pawCol = pointed && !coat.mitts ? coat.mark : coat.light;
   [-1, 1].forEach(s => {                                            // paws
-    ink(ellipsePath(s * 30, -9, 38, 22, 14), c.light);
-    ink([[s * 30 - 5, -13], [s * 30 - 5, -4]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.4 });
-    ink([[s * 30 + 5, -13], [s * 30 + 5, -4]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.4 });
+    ink(ellipsePath(s * 30, -9, 38, 22, 14), pawCol);
+    ink([[s * 30 - 5, -13], [s * 30 - 5, -4]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.3 });
+    ink([[s * 30 + 5, -13], [s * 30 + 5, -4]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.3 });
   });
 
-  // eyes follow the pointer a little
-  const lx = constrain((pointer.lx - c.x) * 0.03, -3, 3);
-  const ly = constrain((pointer.ly - (c.y - 72)) * 0.03, -2, 3);
-  const blink = ((t + c.phase) % 4.8) < 0.14;
+  // eyes: happy ^ ^ when hovered, otherwise still dots (or coloured eyes for some breeds)
   [-1, 1].forEach(s => {
     const ex = s * 36, ey = -72;
-    if (happy) ink(arcPath(ex, ey + 4, 7, PI, TWO_PI), null, { open: true, w: 3, amp: 0.4 });   // ^ ^
-    else if (blink) ink(arcPath(ex, ey - 2, 7, 0, PI), null, { open: true, w: 3, amp: 0.4 });    // ‿ ‿
-    else {
-      noStroke(); fill(INK); ellipse(ex + lx, ey + ly, 9, 12);
-      fill(255); ellipse(ex + lx + 1.6, ey + ly - 3, 3.4, 3.4);
+    if (happy) ink(arcPath(ex, ey + 4, 7, PI, TWO_PI), null, { open: true, w: 3, amp: 0.3, col: pointed ? C.cream : faceInk });
+    else if (coat.eye) {
+      noStroke();
+      fill(INK); ellipse(ex, ey, 14, 16);
+      fill(coat.eye); ellipse(ex, ey, 11, 13);
+      fill(INK); ellipse(ex, ey + 0.5, 5, 9);
+      fill(255); ellipse(ex + 2, ey - 3, 3.4, 3.4);
+    } else {
+      noStroke(); fill(INK); ellipse(ex, ey, 9, 12);
+      fill(255); ellipse(ex + 1.6, ey - 3, 3.4, 3.4);
     }
   });
 
-  noStroke(); fill(240, 140, 140, 110);
+  noStroke(); fill(240, 140, 140, coat.dark ? 70 : 110);
   ellipse(-56, -58, 22, 12); ellipse(56, -58, 22, 12);              // blush
-  ink(polyPath([[-5, -63], [5, -63], [0, -56]], 6), '#E58F94', { w: 1.6, amp: 0.4 });          // nose
-  ink(linePath([[0, -56], [0, -51]], 6), null, { open: true, w: 1.8, amp: 0.3 });
-  ink(arcPath(-5, -51, 5, 0, PI, 6), null, { open: true, w: 1.8, amp: 0.3 });
-  ink(arcPath(5, -51, 5, 0, PI, 6), null, { open: true, w: 1.8, amp: 0.3 });
+  const mouthInk = pointed || coat.dark ? C.cream : INK;
+  ink(polyPath([[-5, -63], [5, -63], [0, -56]], 6), '#E58F94', { w: 1.6, amp: 0.3, col: mouthInk });   // nose
+  ink(linePath([[0, -56], [0, -51]], 6), null, { open: true, w: 1.8, amp: 0.2, col: mouthInk });
+  ink(arcPath(-5, -51, 5, 0, PI, 6), null, { open: true, w: 1.8, amp: 0.2, col: mouthInk });
+  ink(arcPath(5, -51, 5, 0, PI, 6), null, { open: true, w: 1.8, amp: 0.2, col: mouthInk });
   [-1, 1].forEach(s => {                                            // whiskers
-    ink([[s * 62, -63], [s * 94, -69]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.8 });
-    ink([[s * 62, -56], [s * 94, -54]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.8 });
+    ink([[s * 62, -63], [s * 94, -69]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.6, col: faceInk });
+    ink([[s * 62, -56], [s * 94, -54]], null, { open: true, w: 1.6, inkAlpha: 150, amp: 0.6, col: faceInk });
   });
 
   pop();
+
+  if (c.showTag !== false) drawBreedTag(c);
+}
+
+// A little paper tag under each cat with its breed name.
+function drawBreedTag(c) {
+  push();
+  translate(c.x, c.y);
+  scale(c.size);
+  textFont('Patrick Hand');
+  textStyle(NORMAL);
+  textSize(19);
+  const w = textWidth(c.coat.name) + 26;
+  ink(rrectPath(-w / 2, 16, w, 30, 10), C.cream, { w: 2 });
+  noStroke(); fill(INK);
+  textAlign(CENTER, CENTER);
+  text(c.coat.name, 0, 31);
+  pop();
+}
+
+// Swap the cats on the counter, e.g. setCatBreeds(['siam', 'beng', 'bomb']).
+function setCatBreeds(ids) {
+  cats = ids.slice(0, 3).map((id, i) => ({
+    breed: id, coat: coatFor(id), name: CAT_NAMES[i % CAT_NAMES.length],
+    slot: i - 1, x: 0, y: 135, size: 1, hover: 0, bounce: 0, happyUntil: 0
+  }));
+}
+window.setCatBreeds = setCatBreeds;
+
+// ?gallery: every breed in a grid, for checking the colours side by side.
+function drawGallery() {
+  background(C.paper);
+  const cols = max(2, floor(width / 190)), cell = width / cols, ch = 190;
+  const rows = ceil(BREED_IDS.length / cols);
+  if (height !== rows * ch + 20) resizeCanvas(width, rows * ch + 20);
+  BREED_IDS.forEach((id, i) => {
+    const c = { coat: BREED_COATS[id], x: 0, y: 0, size: 1, hover: 0, bounce: 0, happyUntil: 0 };
+    push();
+    translate((i % cols + 0.5) * cell, floor(i / cols) * ch + 140);
+    scale(0.8);
+    drawCat(c, 0);
+    pop();
+  });
+}
+
+function shuffleIds(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
 
 /* ───────────── hearts ───────────── */
