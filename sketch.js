@@ -45,7 +45,14 @@ let S = 1, cx = 0, floorY = 0;
 let boilT = 0, shapeId = 0;     // wobble state
 let grain;                      // paper-grain image, built once per window size
 let cats = [], hearts = [], drops = [];
-let catsVisible = false;        // no cats in sight until it is time to choose
+let catsVisible = false;        // the three cats on offer stay out of sight until it is time to choose
+let hideoutsVisible = true;     // ...but three cats are (badly) hiding around the café
+// The hiding cats: one in the litter box, one behind the books. (The third is just a tail by the curtains.)
+const HIDERS = {
+  litter: { coat: coatFor('rblu'), x: 0, y: 0, size: 0.45, hover: 0, bounce: 0, happyUntil: 0, showTag: false },
+  books:  { coat: coatFor('jbob'), x: 0, y: 0, size: 0.72, hover: 0, bounce: 0, happyUntil: 0, showTag: false }
+};
+const TAIL_COAT = { fur: '#E8A15A', mark: '#B86B35' };   // the ginger tabby behind the curtain
 let visitor = null;             // the customer currently in the café (see "visitors" below)
 let talking = false;            // the visitor's mouth moves while their line types out
 const door = { from: 0, to: 0, t0: 0, dur: 1 };   // 0 = shut, 1 = swung open
@@ -322,16 +329,22 @@ function drawWindow(t) {
   ink([[wx, base], [wx, base - h - w / 2]], null, { open: true, w: 3 });                 // cross bars
   ink([[wx - w / 2, base - 110], [wx + w / 2, base - 110]], null, { open: true, w: 3 });
 
-  // curtains (left mirrors right)
+  if (hideoutsVisible) drawCurtainTail(wx);
+
+  // curtains (left mirrors right), hanging from a rod above the window
   [-1, 1].forEach(s => {
     const pts = [
-      ...bez([wx + s * 144, -345], [wx + s * 114, -323], [wx + s * 96, -258], [wx + s * 104, -178]),
+      [wx + s * 150, -368],
+      ...bez([wx + s * 124, -368], [wx + s * 108, -326], [wx + s * 96, -258], [wx + s * 104, -178]),
       ...bez([wx + s * 104, -178], [wx + s * 108, -138], [wx + s * 88, -84], [wx + s * 82, -36]),
       [wx + s * 148, -36]
     ];
     ink(polyPath(pts, 12), C.rose);
     ink(ellipsePath(wx + s * 101, -172, 26, 15, 14), C.sand, { w: 2 });                     // tie-back
   });
+  ink(rrectPath(wx - 176, -378, 352, 12, 6), C.wood, { w: 2.4 });                           // curtain rod
+  [-1, 1].forEach(s => ink(ellipsePath(wx + s * 182, -372, 18, 18, 12), C.mustard, { w: 2.2 }));   // finials
+  [-136, -116, -96, 96, 116, 136].forEach(dx => ink(ellipsePath(wx + dx, -366, 12, 12, 10), null, { w: 2, amp: 0.3 }));  // rings
 
   // sill and a little plant
   ink(rrectPath(wx - 142, base + 2, 284, 24, 8), C.wood);
@@ -339,6 +352,24 @@ function drawWindow(t) {
   const sway = sin(t * 1.2) * 0.05 * IDLE;
   [[-0.5, 0], [0.4, 0], [0, -6]].forEach(([r, dy], i) => {
     ink(ellipsePath(wx - 36 + r * 20, base - 56 + dy, 18, 46, 16, r + sway), i === 2 ? C.sageDeep : C.sage, { w: 2.2 });
+  });
+}
+
+// A ginger tabby tail curling out from behind the left curtain.
+function drawCurtainTail(wx) {
+  const pts = [...bez([wx - 118, -70], [wx - 150, -78], [wx - 186, -96], [wx - 178, -132], 14),
+               ...bez([wx - 178, -132], [wx - 172, -156], [wx - 150, -150], [wx - 156, -136], 8).slice(1)];
+  push();
+  noFill(); strokeCap(ROUND); strokeJoin(ROUND);
+  const path = () => { beginShape(); pts.forEach(([x, y]) => vertex(x, y)); endShape(); };
+  stroke(INK); strokeWeight(23); path();                       // ink outline
+  stroke(TAIL_COAT.fur); strokeWeight(17); path();             // fur
+  pop();
+  // stripes across the tail
+  [2, 5, 8, 11, 16].forEach(i => {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+    const nx = -(by - ay), ny = bx - ax, l = Math.hypot(nx, ny) || 1;
+    ink([[ax - nx / l * 7, ay - ny / l * 7], [ax + nx / l * 7, ay + ny / l * 7]], null, { open: true, w: 3, col: TAIL_COAT.mark, amp: 0.3 });
   });
 }
 
@@ -355,6 +386,13 @@ function drawShelf(t) {
   ink(ellipsePath(x0 + 36, y1 - 76, 18, 50, 16, -0.5), C.sage, { w: 2.2 });
   ink(ellipsePath(x0 + 68, y1 - 76, 18, 50, 16, 0.5), C.sageDeep, { w: 2.2 });
   ink(ellipsePath(x0 + 52, y1 - 84, 18, 56, 16, 0), C.sage, { w: 2.2 });
+
+  // a calico "hiding" behind the books: ears, round sides and tail give it away
+  if (hideoutsVisible) {
+    const c = HIDERS.books;
+    c.x = x0 + 194; c.y = y1;          // shifted right so one eye peeks past the books
+    drawCat(c, t);
+  }
 
   // books
   ink(rrectPath(x0 + 128, y1 - 28, 84, 28, 4), C.mustard, { w: 2.2 });
@@ -736,6 +774,11 @@ function drawLitterBox() {
   ink(polyPath([[x - 84, y - 30], [x + 84, y - 30], [x + 76, y - 14], [x - 76, y - 14]], 14), '#EFE1C8', { w: 2.2 });   // litter
   noStroke(); fill(160, 130, 100, 120);
   [[-50, -24], [-22, -20], [6, -25], [30, -21], [58, -24], [-64, -19], [44, -18]].forEach(([dx, dy]) => ellipse(x + dx, y + dy, 4, 3));
+  if (hideoutsVisible) {                          // a grey cat peeking over the rim
+    const c = HIDERS.litter;
+    c.x = x - 18; c.y = y - 4;
+    drawCat(c, 0);
+  }
   ink(polyPath([[x - 88, y - 20], [x + 88, y - 20], [x + 80, y + 24], [x - 80, y + 24]], 14), C.tealDeep);   // tray
   ink(linePath([[x - 70, y - 6], [x + 70, y - 6]], 16), null, { open: true, w: 1.8, inkAlpha: 90 });
   // a few stray grains and a trail of paw prints heading off-stage
@@ -1059,5 +1102,6 @@ window.scene = {
 
   setTalking(v) { talking = v; },
   showCats(v) { catsVisible = v; },
+  showHideouts(v) { hideoutsVisible = v; },
   setCatBreeds
 };

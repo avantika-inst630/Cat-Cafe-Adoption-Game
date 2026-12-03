@@ -110,6 +110,7 @@ const STATES = {
       hideBox();
       game.cats = shuffled(BREED_IDS).slice(0, 3);
       window.scene.setCatBreeds(game.cats);
+      window.scene.showHideouts(false);    // the hiding cats slip away as the three come out
       window.scene.showCats(true);
       CafeAudio.meow({ pan: 0 });
       await showPrompt('Three cats pad out from the back room. (Picking the right one comes in the next step.)', 'Wave goodbye');
@@ -121,6 +122,7 @@ const STATES = {
   leaving: {
     async enter() {
       window.scene.showCats(false);
+      window.scene.showHideouts(true);
       CafeAudio.setCalm(false);
       await window.scene.walkOut();
       closeNotepad();
