@@ -161,12 +161,13 @@ body {
 .choice::before { background: var(--cream); }
 .choice:hover::before, .choice:focus-visible::before { background: var(--sage); }
 
-/* the notepad, top right: lined paper with a red margin */
+/* the notepad: lined paper with a red margin, pinned beside the visitor's head
+   (sketch.js sets --note-x / --note-y from the scene layout) */
 .notepad {
   position: fixed; z-index: 2;
-  top: 24px; right: 24px;
-  width: min(280px, 42vw);
-  padding: 18px 22px 20px;
+  top: var(--note-y, 24px); left: var(--note-x, auto);
+  width: 240px;
+  padding: 16px 20px 18px;
   transform: rotate(1.2deg);
   animation: rise-in 500ms ease-out both;
 }
@@ -185,7 +186,7 @@ body {
 .notepad li::before { content: "• "; color: #A5554F; }
 
 @media (max-width: 640px) {
-  .notepad { top: 78px; right: 12px; width: 52vw; font-size: 0.95rem; padding: 14px 16px; }
+  .notepad { top: 78px; left: auto; right: 12px; width: 52vw; font-size: 0.95rem; padding: 14px 16px; }
   .notepad h2 { font-size: 1.15rem; }
   .notepad ul { font-size: 0.95rem; }
   .hud-row { top: 14px; left: 12px; }
