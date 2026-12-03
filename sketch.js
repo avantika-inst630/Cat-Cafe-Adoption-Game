@@ -47,9 +47,8 @@ let grain;                      // paper-grain image, built once per window size
 let cats = [], hearts = [], drops = [];
 let catsVisible = false;        // the three cats on offer stay out of sight until it is time to choose
 let hideoutsVisible = true;     // ...but three cats are (badly) hiding around the café
-// The hiding cats: one in the litter box, one behind the books. (The third is just a tail by the curtains.)
+// The hiding cat behind the books. (The litter-box cat and the curtain cat are just ears and tails.)
 const HIDERS = {
-  litter: { coat: coatFor('rblu'), x: 0, y: 0, size: 0.45, hover: 0, bounce: 0, happyUntil: 0, showTag: false },
   books:  { coat: coatFor('jbob'), x: 0, y: 0, size: 0.72, hover: 0, bounce: 0, happyUntil: 0, showTag: false }
 };
 const TAIL_COAT = { fur: '#E8A15A', mark: '#B86B35' };   // the ginger tabby behind the curtain
@@ -359,12 +358,7 @@ function drawWindow(t) {
 function drawCurtainTail(wx) {
   const pts = [...bez([wx - 118, -70], [wx - 150, -78], [wx - 186, -96], [wx - 178, -132], 14),
                ...bez([wx - 178, -132], [wx - 172, -156], [wx - 150, -150], [wx - 156, -136], 8).slice(1)];
-  push();
-  noFill(); strokeCap(ROUND); strokeJoin(ROUND);
-  const path = () => { beginShape(); pts.forEach(([x, y]) => vertex(x, y)); endShape(); };
-  stroke(INK); strokeWeight(23); path();                       // ink outline
-  stroke(TAIL_COAT.fur); strokeWeight(17); path();             // fur
-  pop();
+  drawTail(pts, TAIL_COAT.fur);
   // stripes across the tail
   [2, 5, 8, 11, 16].forEach(i => {
     const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
@@ -774,11 +768,7 @@ function drawLitterBox() {
   ink(polyPath([[x - 84, y - 30], [x + 84, y - 30], [x + 76, y - 14], [x - 76, y - 14]], 14), '#EFE1C8', { w: 2.2 });   // litter
   noStroke(); fill(160, 130, 100, 120);
   [[-50, -24], [-22, -20], [6, -25], [30, -21], [58, -24], [-64, -19], [44, -18]].forEach(([dx, dy]) => ellipse(x + dx, y + dy, 4, 3));
-  if (hideoutsVisible) {                          // a grey cat peeking over the rim
-    const c = HIDERS.litter;
-    c.x = x - 18; c.y = y - 4;
-    drawCat(c, 0);
-  }
+  if (hideoutsVisible) drawLitterHider(x, y);     // a grey cat buried in the litter: just ears and a tail
   ink(polyPath([[x - 88, y - 20], [x + 88, y - 20], [x + 80, y + 24], [x - 80, y + 24]], 14), C.tealDeep);   // tray
   ink(linePath([[x - 70, y - 6], [x + 70, y - 6]], 16), null, { open: true, w: 1.8, inkAlpha: 90 });
   // a few stray grains and a trail of paw prints heading off-stage
@@ -793,6 +783,31 @@ function drawPawPrint(px, py, r) {
   noStroke(); fill(74, 47, 41, 55);
   ellipse(0, 4, 14, 11);
   [[-8, -5], [-3, -9], [3, -9], [8, -5]].forEach(([dx, dy]) => ellipse(dx, dy, 5, 6));
+  pop();
+}
+
+// Ears poking out of the litter at one end, a tail curling up at the other.
+function drawLitterHider(x, y) {
+  const coat = coatFor('rblu');
+  drawTail([...bez([x + 34, y - 22], [x + 40, y - 46], [x + 30, y - 62], [x + 46, y - 74], 10),
+            ...bez([x + 46, y - 74], [x + 58, y - 82], [x + 66, y - 70], [x + 58, y - 66], 6).slice(1)], coat.fur);
+  const ex = x - 28, by = y - 20;
+  [-1, 1].forEach(s => {
+    ink(polyPath([[ex + s * 30, by], [ex + s * 22, by - 30], [ex + s * 6, by]], 8), coat.fur, { amp: 0.8 });
+    ink(polyPath([[ex + s * 24, by - 1], [ex + s * 21, by - 20], [ex + s * 12, by - 1]], 6), '#F2B8B0', { line: false });
+  });
+  noStroke(); fill('#EFE1C8');                      // little mounds of litter over the ear and tail bases
+  ellipse(ex, by + 1, 76, 10);
+  ellipse(x + 36, by + 1, 30, 9);
+}
+
+// A thick, round-ended tail along a list of points.
+function drawTail(pts, fur, w = 17) {
+  push();
+  noFill(); strokeCap(ROUND); strokeJoin(ROUND);
+  const path = () => { beginShape(); pts.forEach(([px, py]) => vertex(px, py)); endShape(); };
+  stroke(INK); strokeWeight(w + 6); path();         // ink outline
+  stroke(fur); strokeWeight(w); path();             // fur
   pop();
 }
 
