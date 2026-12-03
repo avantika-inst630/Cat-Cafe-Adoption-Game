@@ -1,0 +1,2319 @@
+{
+ "source": "https://api.thecatapi.com/v1/breeds",
+ "built": "2026-12-03",
+ "radarAxes": [
+  "affection",
+  "energy",
+  "kids",
+  "dogs",
+  "tidy",
+  "quiet"
+ ],
+ "breeds": [
+  {
+   "id": "abys",
+   "name": "Abyssinian",
+   "origin": "Egypt",
+   "temperament": [
+    "Active",
+    "Energetic",
+    "Independent",
+    "Intelligent",
+    "Gentle"
+   ],
+   "fact": "The Abyssinian is easy to care for, and a joy to have in your home.",
+   "image": "0XYvRd7oD",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 3,
+    "dog_friendly": 4,
+    "shedding_level": 2,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 3,
+    "dogs": 4,
+    "tidy": 4,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "aege",
+   "name": "Aegean",
+   "origin": "Greece",
+   "temperament": [
+    "Affectionate",
+    "Social",
+    "Intelligent",
+    "Playful",
+    "Active"
+   ],
+   "fact": "Native to the Greek islands known as the Cyclades in the Aegean Sea, these are natural cats, meaning they developed without humans getting involved in their breeding.",
+   "image": "ozEvzdVM-",
+   "ratings": {
+    "affection_level": 4,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 3,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 4,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "abob",
+   "name": "American Bobtail",
+   "origin": "United States",
+   "temperament": [
+    "Intelligent",
+    "Interactive",
+    "Lively",
+    "Playful",
+    "Sensitive"
+   ],
+   "fact": "American Bobtails are loving and incredibly intelligent cats possessing a distinctive wild appearance.",
+   "image": "hBXicehMA",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "acur",
+   "name": "American Curl",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Curious",
+    "Intelligent",
+    "Interactive",
+    "Lively",
+    "Playful",
+    "Social"
+   ],
+   "fact": "Distinguished by truly unique ears that curl back in a graceful arc, offering an alert, perky, happily surprised expression, they cause people to break out into a big smile when viewing their first Curl.",
+   "image": "xnsqonbjW",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "asho",
+   "name": "American Shorthair",
+   "origin": "United States",
+   "temperament": [
+    "Active",
+    "Curious",
+    "Easy Going",
+    "Playful",
+    "Calm"
+   ],
+   "fact": "The American Shorthair is known for its longevity, robust health, good looks, sweet personality, and amiability with children, dogs, and other pets.",
+   "image": "JFPROfGtQ",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "awir",
+   "name": "American Wirehair",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Curious",
+    "Gentle",
+    "Intelligent",
+    "Interactive",
+    "Lively",
+    "Loyal",
+    "Playful",
+    "Sensible",
+    "Social"
+   ],
+   "fact": "The American Wirehair tends to be a calm and tolerant cat who takes life as it comes.",
+   "image": "8D--jCd21",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "amau",
+   "name": "Arabian Mau",
+   "origin": "United Arab Emirates",
+   "temperament": [
+    "Affectionate",
+    "Agile",
+    "Curious",
+    "Independent",
+    "Playful",
+    "Loyal"
+   ],
+   "fact": "Arabian Mau cats are social and energetic.",
+   "image": "k71ULYfRr",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "amis",
+   "name": "Australian Mist",
+   "origin": "Australia",
+   "temperament": [
+    "Lively",
+    "Social",
+    "Fun-loving",
+    "Relaxed",
+    "Affectionate"
+   ],
+   "fact": "The Australian Mist thrives on human companionship.",
+   "image": "_6x-3TiCA",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 4,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "bali",
+   "name": "Balinese",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "Balinese are curious, outgoing, intelligent cats with excellent communication skills.",
+   "image": "13MkvUreZ",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "bamb",
+   "name": "Bambino",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Lively",
+    "Friendly",
+    "Intelligent"
+   ],
+   "fact": "The Bambino is a breed of cat that was created as a cross between the Sphynx and the Munchkin breeds.",
+   "image": "5AdhMjeEu",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "beng",
+   "name": "Bengal",
+   "origin": "United States",
+   "temperament": [
+    "Alert",
+    "Agile",
+    "Energetic",
+    "Demanding",
+    "Intelligent"
+   ],
+   "fact": "Bengals are a lot of fun to live with, but they're definitely not the cat for everyone, or for first-time cat owners.",
+   "image": "O3btzLlsO",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "birm",
+   "name": "Birman",
+   "origin": "France",
+   "temperament": [
+    "Affectionate",
+    "Active",
+    "Gentle",
+    "Social"
+   ],
+   "fact": "The Birman is a docile, quiet cat who loves people and will follow them from room to room.",
+   "image": "HOrX5gwLS",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "bomb",
+   "name": "Bombay",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Dependent",
+    "Gentle",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "The the golden eyes and the shiny black coa of the Bopmbay is absolutely striking.",
+   "image": "5iYq9NmT1",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "bslo",
+   "name": "British Longhair",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Easy Going",
+    "Independent",
+    "Intelligent",
+    "Loyal",
+    "Social"
+   ],
+   "fact": "The British Longhair is a very laid-back relaxed cat, often perceived to be very independent although they will enjoy the company of an equally relaxed and likeminded cat.",
+   "image": "7isAO4Cav",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 5
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "bsho",
+   "name": "British Shorthair",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Easy Going",
+    "Gentle",
+    "Loyal",
+    "Patient",
+    "calm"
+   ],
+   "fact": "The British Shorthair is a very pleasant cat to have as a companion, ans is easy going and placid.",
+   "image": "s4wQfYoEk",
+   "ratings": {
+    "affection_level": 4,
+    "energy_level": 2,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 4,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 2,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 4,
+    "energy": 2,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 2,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "bure",
+   "name": "Burmese",
+   "origin": "Burma",
+   "temperament": [
+    "Curious",
+    "Intelligent",
+    "Gentle",
+    "Social",
+    "Interactive",
+    "Playful",
+    "Lively"
+   ],
+   "fact": "Burmese love being with people, playing with them, and keeping them entertained.",
+   "image": "4lXnnfxac",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "buri",
+   "name": "Burmilla",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Easy Going",
+    "Friendly",
+    "Intelligent",
+    "Lively",
+    "Playful",
+    "Social"
+   ],
+   "fact": "The Burmilla is a fairly placid cat.",
+   "image": "jvg3XfEdC",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "cspa",
+   "name": "California Spangled",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Curious",
+    "Intelligent",
+    "Loyal",
+    "Social"
+   ],
+   "fact": "Perhaps the only thing about the California spangled cat that isn’t wild-like is its personality.",
+   "image": "B1ERTmgph",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "ctif",
+   "name": "Chantilly-Tiffany",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Demanding",
+    "Interactive",
+    "Loyal"
+   ],
+   "fact": "The Chantilly is a devoted companion and prefers company to being left alone.",
+   "image": "TR-5nAd_S",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 5,
+    "vocalisation": 5,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 5
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 1,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "char",
+   "name": "Chartreux",
+   "origin": "France",
+   "temperament": [
+    "Affectionate",
+    "Loyal",
+    "Intelligent",
+    "Social",
+    "Lively",
+    "Playful"
+   ],
+   "fact": "The Chartreux is generally silent but communicative.",
+   "image": "j6oFGLpRG",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 2,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 4,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 2,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "chau",
+   "name": "Chausie",
+   "origin": "Egypt",
+   "temperament": [
+    "Affectionate",
+    "Intelligent",
+    "Playful",
+    "Social"
+   ],
+   "fact": "For those owners who desire a feline capable of evoking the great outdoors, the strikingly beautiful Chausie retains a bit of the wild in its appearance but has the house manners of our friendly, familiar moggies.",
+   "image": "vJ3lEYgXr",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "chee",
+   "name": "Cheetoh",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Gentle",
+    "Intelligent",
+    "Social"
+   ],
+   "fact": "The Cheetoh has a super affectionate nature and real love for their human companions; they are intelligent with the ability to learn quickly.",
+   "image": "IFXsxmXLm",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 5,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "csho",
+   "name": "Colorpoint Shorthair",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Intelligent",
+    "Playful",
+    "Social"
+   ],
+   "fact": "Colorpoint Shorthairs are an affectionate breed, devoted and loyal to their people.",
+   "image": "oSpqGyUDS",
+   "ratings": {
+    "affection_level": 4,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 2,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 4,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "crex",
+   "name": "Cornish Rex",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Intelligent",
+    "Active",
+    "Curious",
+    "Playful"
+   ],
+   "fact": "This is a confident cat who loves people and will follow them around, waiting for any opportunity to sit in a lap or give a kiss.",
+   "image": "unX21IBVB",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "cymr",
+   "name": "Cymric",
+   "origin": "Canada",
+   "temperament": [
+    "Gentle",
+    "Loyal",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "The Cymric is a placid, sweet cat.",
+   "image": "3dbtapCWM",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 5,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 1,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "cypr",
+   "name": "Cyprus",
+   "origin": "Cyprus",
+   "temperament": [
+    "Affectionate",
+    "Social"
+   ],
+   "fact": "Loving, loyal, social and inquisitive, the Cyprus cat forms strong ties with their families and love nothing more than to be involved in everything that goes on in their surroundings.",
+   "image": "tJbzb7FKo",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 4,
+    "intelligence": 3,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "drex",
+   "name": "Devon Rex",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Highly interactive",
+    "Mischievous",
+    "Loyal",
+    "Social",
+    "Playful"
+   ],
+   "fact": "The favourite perch of the Devon Rex is right at head level, on the shoulder of her favorite person.",
+   "image": "4RzEwvyzz",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "dons",
+   "name": "Donskoy",
+   "origin": "Russia",
+   "temperament": [
+    "Playful",
+    "affectionate",
+    "loyal",
+    "social"
+   ],
+   "fact": "Donskoy are affectionate, intelligent, and easy-going.",
+   "image": "3KG57GfMW",
+   "ratings": {
+    "affection_level": 4,
+    "energy_level": 4,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 1,
+    "vocalisation": 2,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 4,
+    "energy": 4,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 5,
+    "quiet": 4
+   }
+  },
+  {
+   "id": "lihu",
+   "name": "Dragon Li",
+   "origin": "China",
+   "temperament": [
+    "Intelligent",
+    "Friendly",
+    "Gentle",
+    "Loving",
+    "Loyal"
+   ],
+   "fact": "The Dragon Li is loyal, but not particularly affectionate.",
+   "image": "BQMSld0A0",
+   "ratings": {
+    "affection_level": 3,
+    "energy_level": 3,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 3,
+    "energy": 3,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "emau",
+   "name": "Egyptian Mau",
+   "origin": "Egypt",
+   "temperament": [
+    "Agile",
+    "Dependent",
+    "Gentle",
+    "Intelligent",
+    "Lively",
+    "Loyal",
+    "Playful"
+   ],
+   "fact": "The Egyptian Mau is gentle and reserved.",
+   "image": "TuSyTkt2n",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 2,
+    "intelligence": 4,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "ebur",
+   "name": "European Burmese",
+   "origin": "Burma",
+   "temperament": [
+    "Sweet",
+    "Affectionate",
+    "Loyal"
+   ],
+   "fact": "The European Burmese is a very affectionate, intelligent, and loyal cat.",
+   "image": null,
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 3,
+    "vocalisation": 4,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 3,
+    "quiet": 2
+   }
+  },
+  {
+   "id": "esho",
+   "name": "Exotic Shorthair",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Sweet",
+    "Loyal",
+    "Quiet",
+    "Peaceful"
+   ],
+   "fact": "The Exotic Shorthair is a gentle friendly cat that has the same personality as the Persian.",
+   "image": "YnPrYEmfe",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 2,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 2,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 4,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "hbro",
+   "name": "Havana Brown",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Curious",
+    "Demanding",
+    "Friendly",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "The Havana Brown is human oriented, playful, and curious.",
+   "image": "njK25knLH",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "hima",
+   "name": "Himalayan",
+   "origin": "United States",
+   "temperament": [
+    "Dependent",
+    "Gentle",
+    "Intelligent",
+    "Quiet",
+    "Social"
+   ],
+   "fact": "Calm and devoted, Himalayans make excellent companions, though they prefer a quieter home.",
+   "image": "CDhOtM-Ig",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 1,
+    "child_friendly": 2,
+    "dog_friendly": 2,
+    "shedding_level": 4,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 2,
+    "intelligence": 3,
+    "grooming": 5
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 1,
+    "kids": 2,
+    "dogs": 2,
+    "tidy": 2,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "jbob",
+   "name": "Japanese Bobtail",
+   "origin": "Japan",
+   "temperament": [
+    "Active",
+    "Agile",
+    "Clever",
+    "Easy Going",
+    "Intelligent",
+    "Lively",
+    "Loyal",
+    "Playful",
+    "Social"
+   ],
+   "fact": "The Japanese Bobtail is an active, sweet, loving and highly intelligent breed.",
+   "image": "-tm9-znzl",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "java",
+   "name": "Javanese",
+   "origin": "United States",
+   "temperament": [
+    "Active",
+    "Devoted",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "Javanese are endlessly interested, intelligent and active.",
+   "image": "xoI_EpOKe",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 2,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 4,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "khao",
+   "name": "Khao Manee",
+   "origin": "Thailand",
+   "temperament": [
+    "Calm",
+    "Relaxed",
+    "Talkative",
+    "Playful",
+    "Warm"
+   ],
+   "fact": "The Khao Manee is highly intelligent, with an extrovert and inquisitive nature, however they are also very calm and relaxed, making them an idea lap cat.",
+   "image": "165ok6ESN",
+   "ratings": {
+    "affection_level": 4,
+    "energy_level": 3,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 4,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 4,
+    "energy": 3,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "kora",
+   "name": "Korat",
+   "origin": "Thailand",
+   "temperament": [
+    "Active",
+    "Loyal",
+    "highly intelligent",
+    "Expressive",
+    "Trainable"
+   ],
+   "fact": "The Korat is a natural breed, and one of the oldest stable cat breeds.",
+   "image": "DbwiefiaY",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 2,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "kuri",
+   "name": "Kurilian",
+   "origin": "Russia",
+   "temperament": [
+    "Independent",
+    "highly intelligent",
+    "clever",
+    "inquisitive",
+    "sociable",
+    "playful",
+    "trainable"
+   ],
+   "fact": "The character of the Kurilian Bobtail is independent, highly intelligent, clever, inquisitive, sociable, playful, trainable, absent of aggression and very gentle.",
+   "image": "NZpO4pU56M",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 5,
+    "dog_friendly": 5,
+    "shedding_level": 2,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 5,
+    "dogs": 5,
+    "tidy": 4,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "lape",
+   "name": "LaPerm",
+   "origin": "Thailand",
+   "temperament": [
+    "Affectionate",
+    "Friendly",
+    "Gentle",
+    "Intelligent",
+    "Playful",
+    "Quiet"
+   ],
+   "fact": "LaPerms are gentle and affectionate but also very active.",
+   "image": "aKbsEYjSl",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "mcoo",
+   "name": "Maine Coon",
+   "origin": "United States",
+   "temperament": [
+    "Adaptable",
+    "Intelligent",
+    "Loving",
+    "Gentle",
+    "Independent"
+   ],
+   "fact": "They are known for their size and luxurious long coat Maine Coons are considered a gentle giant.",
+   "image": "OOD3VXAQn",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "mala",
+   "name": "Malayan",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Interactive",
+    "Playful",
+    "Social"
+   ],
+   "fact": "Malayans love to explore and even enjoy traveling by way of a cat carrier.",
+   "image": null,
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 5,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "manx",
+   "name": "Manx",
+   "origin": "Isle of Man",
+   "temperament": [
+    "Easy Going",
+    "Intelligent",
+    "Loyal",
+    "Playful",
+    "Social"
+   ],
+   "fact": "The Manx is a placid, sweet cat that is gentle and playful.",
+   "image": "fhYh2PDcC",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 5,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 1,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "munc",
+   "name": "Munchkin",
+   "origin": "United States",
+   "temperament": [
+    "Agile",
+    "Easy Going",
+    "Intelligent",
+    "Playful"
+   ],
+   "fact": "The Munchkin is an outgoing cat who enjoys being handled.",
+   "image": "j5cVSqLer",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "nebe",
+   "name": "Nebelung",
+   "origin": "United States",
+   "temperament": [
+    "Gentle",
+    "Quiet",
+    "Shy",
+    "Playful"
+   ],
+   "fact": "The Nebelung may have a reserved nature, but she loves to play (being especially fond of retrieving) and enjoys jumping or climbing to high places where she can study people and situations at her leisure before making up her mind about whether she wants to get involved.",
+   "image": "OGTWqNNOt",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 4,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 4,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "norw",
+   "name": "Norwegian Forest Cat",
+   "origin": "Norway",
+   "temperament": [
+    "Sweet",
+    "Active",
+    "Intelligent",
+    "Social",
+    "Playful",
+    "Lively",
+    "Curious"
+   ],
+   "fact": "The Norwegian Forest Cat is a sweet, loving cat.",
+   "image": "06dgGmEOV",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 4,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "ocic",
+   "name": "Ocicat",
+   "origin": "United States",
+   "temperament": [
+    "Active",
+    "Agile",
+    "Curious",
+    "Demanding",
+    "Friendly",
+    "Gentle",
+    "Lively",
+    "Playful",
+    "Social"
+   ],
+   "fact": "Loyal and devoted to their owners, the Ocicat is intelligent, confident, outgoing, and seems to have many dog traits.",
+   "image": "JAx-08Y0n",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "orie",
+   "name": "Oriental",
+   "origin": "United States",
+   "temperament": [
+    "Energetic",
+    "Affectionate",
+    "Intelligent",
+    "Social",
+    "Playful",
+    "Curious"
+   ],
+   "fact": "Orientals are passionate about the people in their lives.",
+   "image": "LutjkZJpH",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "pers",
+   "name": "Persian",
+   "origin": "Iran (Persia)",
+   "temperament": [
+    "Affectionate",
+    "loyal",
+    "Sedate",
+    "Quiet"
+   ],
+   "fact": "Persians are sweet, gentle cats that can be playful or quiet and laid-back.",
+   "image": "-Zfz5z2jK",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 1,
+    "child_friendly": 2,
+    "dog_friendly": 2,
+    "shedding_level": 4,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 2,
+    "intelligence": 3,
+    "grooming": 5
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 1,
+    "kids": 2,
+    "dogs": 2,
+    "tidy": 2,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "pixi",
+   "name": "Pixie-bob",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Social",
+    "Intelligent",
+    "Loyal"
+   ],
+   "fact": "Companionable and affectionate, the Pixie-bob wants to be an integral part of the family.",
+   "image": "z7fJRNeN6",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "raga",
+   "name": "Ragamuffin",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Friendly",
+    "Gentle",
+    "Calm"
+   ],
+   "fact": "The Ragamuffin is calm, even tempered and gets along well with all family members.",
+   "image": "SMuZx-bFM",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "ragd",
+   "name": "Ragdoll",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Friendly",
+    "Gentle",
+    "Quiet",
+    "Easygoing"
+   ],
+   "fact": "Ragdolls love their people, greeting them at the door, following them around the house, and leaping into a lap or snuggling in bed whenever given the chance.",
+   "image": "oGefY4YoG",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "rblu",
+   "name": "Russian Blue",
+   "origin": "Russia",
+   "temperament": [
+    "Active",
+    "Dependent",
+    "Easy Going",
+    "Gentle",
+    "Intelligent",
+    "Loyal",
+    "Playful",
+    "Quiet"
+   ],
+   "fact": "Russian Blues are very loving and reserved.",
+   "image": "Rhj-JsTLP",
+   "ratings": {
+    "affection_level": 3,
+    "energy_level": 3,
+    "child_friendly": 3,
+    "dog_friendly": 3,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 1,
+    "intelligence": 3,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 3,
+    "energy": 3,
+    "kids": 3,
+    "dogs": 3,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "sava",
+   "name": "Savannah",
+   "origin": "United States",
+   "temperament": [
+    "Curious",
+    "Social",
+    "Intelligent",
+    "Loyal",
+    "Outgoing",
+    "Adventurous",
+    "Affectionate"
+   ],
+   "fact": "Savannah is the feline version of a dog.",
+   "image": "a8nIYvs6S",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "sfol",
+   "name": "Scottish Fold",
+   "origin": "United Kingdom",
+   "temperament": [
+    "Affectionate",
+    "Intelligent",
+    "Loyal",
+    "Playful",
+    "Social",
+    "Sweet",
+    "Loving"
+   ],
+   "fact": "The Scottish Fold is a sweet, charming breed.",
+   "image": "o9t0LDcsa",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "srex",
+   "name": "Selkirk Rex",
+   "origin": "United States",
+   "temperament": [
+    "Active",
+    "Affectionate",
+    "Dependent",
+    "Gentle",
+    "Patient",
+    "Playful",
+    "Quiet",
+    "Social"
+   ],
+   "fact": "The Selkirk Rex is an incredibly patient, loving, and tolerant breed.",
+   "image": "II9dOZmrw",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 3,
+    "social_needs": 3,
+    "stranger_friendly": 3,
+    "intelligence": 3,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "siam",
+   "name": "Siamese",
+   "origin": "Thailand",
+   "temperament": [
+    "Active",
+    "Agile",
+    "Clever",
+    "Sociable",
+    "Loving",
+    "Energetic"
+   ],
+   "fact": "While Siamese cats are extremely fond of their people, they will follow you around and supervise your every move, being talkative and opinionated.",
+   "image": "ai6Jps4sx",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 2,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 4,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "sibe",
+   "name": "Siberian",
+   "origin": "Russia",
+   "temperament": [
+    "Curious",
+    "Intelligent",
+    "Loyal",
+    "Sweet",
+    "Agile",
+    "Playful",
+    "Affectionate"
+   ],
+   "fact": "The Siberians dog like temperament and affection makes the ideal lap cat and will live quite happily indoors.",
+   "image": "3bkZAjRh1",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 4,
+    "stranger_friendly": 3,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "sing",
+   "name": "Singapura",
+   "origin": "Singapore",
+   "temperament": [
+    "Affectionate",
+    "Curious",
+    "Easy Going",
+    "Intelligent",
+    "Interactive",
+    "Lively",
+    "Loyal"
+   ],
+   "fact": "The Singapura is usually cautious when it comes to meeting new people, but loves attention from his family so much that she sometimes has the reputation of being a pest.",
+   "image": "Qtncp2nRe",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "snow",
+   "name": "Snowshoe",
+   "origin": "United States",
+   "temperament": [
+    "Affectionate",
+    "Social",
+    "Intelligent",
+    "Sweet-tempered"
+   ],
+   "fact": "The Snowshoe is a vibrant, energetic, affectionate and intelligent cat.",
+   "image": "MK-sYESvO",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 4,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 4,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "soma",
+   "name": "Somali",
+   "origin": "Somalia",
+   "temperament": [
+    "Mischievous",
+    "Tenacious",
+    "Intelligent",
+    "Affectionate",
+    "Gentle",
+    "Interactive",
+    "Loyal"
+   ],
+   "fact": "The Somali lives life to the fullest.",
+   "image": "EPF2ejNS0",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 3,
+    "dog_friendly": 4,
+    "shedding_level": 4,
+    "vocalisation": 1,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 3,
+    "dogs": 4,
+    "tidy": 2,
+    "quiet": 5
+   }
+  },
+  {
+   "id": "sphy",
+   "name": "Sphynx",
+   "origin": "Canada",
+   "temperament": [
+    "Loyal",
+    "Inquisitive",
+    "Friendly",
+    "Quiet",
+    "Gentle"
+   ],
+   "fact": "The Sphynx is an intelligent, inquisitive, extremely friendly people-oriented breed.",
+   "image": "BDb8ZXb1v",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 3,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 1,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 3,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 5,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "tonk",
+   "name": "Tonkinese",
+   "origin": "Canada",
+   "temperament": [
+    "Curious",
+    "Intelligent",
+    "Social",
+    "Lively",
+    "Outgoing",
+    "Playful",
+    "Affectionate"
+   ],
+   "fact": "Intelligent and generous with their affection, a Tonkinese will supervise all activities with curiosity.",
+   "image": "KBroiVNCM",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "toyg",
+   "name": "Toyger",
+   "origin": "United States",
+   "temperament": [
+    "Playful",
+    "Social",
+    "Intelligent"
+   ],
+   "fact": "The Toyger has a sweet, calm personality and is generally friendly.",
+   "image": "O3F3_S1XN",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 3,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 1
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "tang",
+   "name": "Turkish Angora",
+   "origin": "Turkey",
+   "temperament": [
+    "Affectionate",
+    "Agile",
+    "Clever",
+    "Gentle",
+    "Intelligent",
+    "Playful",
+    "Social"
+   ],
+   "fact": "This is a smart and intelligent cat which bonds well with humans.",
+   "image": "7CGV6WVXq",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 2,
+    "vocalisation": 3,
+    "social_needs": 5,
+    "stranger_friendly": 5,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 4,
+    "quiet": 3
+   }
+  },
+  {
+   "id": "tvan",
+   "name": "Turkish Van",
+   "origin": "Turkey",
+   "temperament": [
+    "Agile",
+    "Intelligent",
+    "Loyal",
+    "Playful",
+    "Energetic"
+   ],
+   "fact": "While the Turkish Van loves to jump and climb, play with toys, retrieve and play chase, she is is big and ungainly; this is one cat who doesn’t always land on his feet.",
+   "image": "sxIXJax6h",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 2
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  },
+  {
+   "id": "ycho",
+   "name": "York Chocolate",
+   "origin": "United States",
+   "temperament": [
+    "Playful",
+    "Social",
+    "Intelligent",
+    "Curious",
+    "Friendly"
+   ],
+   "fact": "York Chocolate cats are known to be true lap cats with a sweet temperament.",
+   "image": "0SxW2SQ_S",
+   "ratings": {
+    "affection_level": 5,
+    "energy_level": 5,
+    "child_friendly": 4,
+    "dog_friendly": 5,
+    "shedding_level": 3,
+    "vocalisation": 5,
+    "social_needs": 4,
+    "stranger_friendly": 4,
+    "intelligence": 5,
+    "grooming": 3
+   },
+   "radar": {
+    "affection": 5,
+    "energy": 5,
+    "kids": 4,
+    "dogs": 5,
+    "tidy": 3,
+    "quiet": 1
+   }
+  }
+ ]
+}
