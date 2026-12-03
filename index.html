@@ -30,7 +30,10 @@
        It is decorative, so screen readers skip it; the sign's state is announced below. -->
   <div id="stage" aria-hidden="true"></div>
 
-  <div class="panel hud">Day 1 · Visit 1 of 5</div>
+  <div class="hud-row">
+    <div class="panel hud" id="hud">Day 1</div>
+    <button type="button" class="panel mute" id="mute-btn" aria-pressed="false">Sound on</button>
+  </div>
 
   <!-- Pop-up -->
   <div class="overlay" id="overlay">
@@ -41,16 +44,34 @@
     </div>
   </div>
 
-  <!-- Narration box (appears once the sign says OPEN) -->
-  <div class="panel narration" id="narration" hidden>
-    <p>You flip the sign to OPEN. The Cat Cafe is ready for its first visitor.</p>
+  <!-- The notepad: what the current visitor has told you, so you can recall it while choosing -->
+  <aside class="panel notepad" id="notepad" aria-label="Your notes" hidden>
+    <h2>What <span id="note-who"></span> said</h2>
+    <ul id="notes"></ul>
+  </aside>
+
+  <!-- Dialogue box: narration and the visitor's lines, typed out; click to continue -->
+  <div class="panel dialogue" id="dialogue" hidden>
+    <p class="speaker" id="speaker" hidden></p>
+    <p class="line" id="line" aria-hidden="true"></p>
+    <div class="choices" id="choices" hidden></div>
+    <button type="button" class="next" id="next-btn" aria-label="Continue" hidden>click to continue ▸</button>
+  </div>
+
+  <!-- Small prompt panel (used by the steps that are still stubs) -->
+  <div class="panel prompt" id="prompt" hidden>
+    <p id="prompt-text"></p>
+    <button type="button" class="btn" id="prompt-btn"></button>
   </div>
 
   <p class="sr-only" id="status" aria-live="polite"></p>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js"></script>
   <script src="breed-colors.js"></script>
+  <script src="customers.js"></script>
+  <script src="audio.js"></script>
   <script src="sketch.js"></script>
-  <script src="game.js"></script>
+  <script src="story.js"></script>
 </body>
 </html>
