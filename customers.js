@@ -225,7 +225,7 @@ const CUSTOMERS = [
       { trait: 'energy_level', target: 2, weight: 1 }
     ],
     temperament: ['Calm', 'Independent', 'Quiet'],
-    intro: 'A tall man with headphones round his neck eases the door shut, catching the bell so it doesn’t ring twice.',
+    intro: 'A tall man in glasses eases the door shut, catching the bell so it doesn’t ring twice.',
     greet: [
       { text: 'Hey. I’m Mo. I record audiobooks in my apartment.' },
       { text: 'Hi there, I’m Mo. I run a little recording studio out of my spare room.' }
@@ -254,7 +254,7 @@ const CUSTOMERS = [
     look: {
       skin: '#7B4F37', hair: '#221814', hairStyle: 'crop',
       top: '#7E9AA8', topDeep: '#6A8694', legs: '#4E4744', shoes: '#C98F6B',
-      extras: ['beard', 'headphones'], height: 1.04
+      extras: ['beard', 'tshirt', 'glasses'], height: 1.04
     }
   }
 ];
@@ -264,6 +264,6 @@ const CUSTOMERS_BY_ID = Object.fromEntries(CUSTOMERS.map(c => [c.id, c]));
 // The narration for frame 1, after the sign flips. `cue` asks audio.js for a sound.
 const OPENING_LINES = [
   { text: 'You flip the sign to OPEN. Warm light spills across the floor.' },
-  { text: 'Somewhere in the back room a cat meows, and another one purrs loud enough to hear from here.', cue: 'meowPurr' },
+  { text: 'Somewhere in the back room a cat is purring, loud enough to hear from here.', cue: 'purr' },
   { text: 'Bowls full, litter box fresh. Time for your first visitor.' }
 ];

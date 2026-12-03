@@ -2,17 +2,20 @@
    The Cat Cafe · story.js
    The story engine. The whole game is a small state machine:
 
-     closed → opening → cafeOpen → arriving → explaining → choosing → leaving
-                                      ↑                                   │
-                                      └──────── next visitor ─────────────┘
-                                                (after 5 → daySummary)
+     closed → opening → cafeOpen → arriving → explaining → choosing
+                                      ↑                                 │
+                                      └──── nextVisit ← finishVisit() ──┘
+                                            (after 5 → daySummary)
+
+   For now the game stops at 'choosing' after the first customer: their
+   needs are on the notepad. finishVisit() is the trigger the future
+   scoring step will call to bring in the next customer.
 
    Each state has an enter() that does its part and then calls go(next).
    Everything the game knows lives in ONE object, `game` (open the browser
    console and type `game` to peek at it).
 
-   'choosing' and 'daySummary' are stubs for now: the matching engine,
-   radar charts and scoring come in later steps.
+   The order of the 5 customers is shuffled every time the page loads.
    ────────────────────────────────────────────────────────────── */
 
 const VISITS_PER_DAY = 5;
@@ -37,7 +40,6 @@ const ui = {
   overlay: $('overlay'), flipBtn: $('flip-btn'), hud: $('hud'), mute: $('mute-btn'),
   box: $('dialogue'), speaker: $('speaker'), line: $('line'), choices: $('choices'), next: $('next-btn'),
   notepad: $('notepad'), noteWho: $('note-who'), notes: $('notes'),
-  prompt: $('prompt'), promptText: $('prompt-text'), promptBtn: $('prompt-btn'),
   status: $('status')
 };
 
@@ -80,7 +82,6 @@ const STATES = {
       game.notes = []; game.askedIndex = null; game.cats = []; game.chosen = null;
       updateHud();
       openNotepad(game.customer);
-      CafeAudio.bell();
       await window.scene.walkIn(game.customer);
       go('explaining');
     }
@@ -104,46 +105,48 @@ const STATES = {
     }
   },
 
-  // STUB: the matching engine will pick best / random / bad cats here.
+  // Frame 3 ends here: the visitor waits by the counter and the notepad
+  // holds the final list of what they need. The game stops at this point.
+  //
+  // FUTURE TRIGGER (not built yet): the matching engine brings out 3 cats,
+  // the player picks one, and the scoring screen runs (Chart.js charts and
+  // stars out of 5). When scoring is done it calls finishVisit(result),
+  // and that is what lets the next customer in.
   choosing: {
-    async enter() {
+    enter() {
       hideBox();
-      game.cats = shuffled(BREED_IDS).slice(0, 3);
-      window.scene.setCatBreeds(game.cats);
-      window.scene.showHideouts(false);    // the hiding cats slip away as the three come out
-      window.scene.showCats(true);
-      CafeAudio.meow({ pan: 0 });
-      await showPrompt('Three cats pad out from the back room. (Picking the right one comes in the next step.)', 'Wave goodbye');
-      game.results.push({ customer: game.customer.id, cats: game.cats, chosen: game.chosen, asked: game.askedIndex });
-      go('leaving');
+      announce(`${game.customer.name} is waiting. Your notes on what they need are on the notepad.`);
     }
   },
 
-  leaving: {
-    async enter() {
+  // Reached only through finishVisit(), once scoring exists.
+  nextVisit: {
+    enter() {
       window.scene.showCats(false);
-      window.scene.showHideouts(true);
-      CafeAudio.setCalm(false);
-      await window.scene.walkOut();
+      window.scene.clearVisitor();
       closeNotepad();
+      CafeAudio.setCalm(false);
       go(game.visit < VISITS_PER_DAY ? 'arriving' : 'daySummary');
     }
   },
 
-  // STUB: stars, happiness and the scatter of all 5 visits come later.
+  // STUB: stars, happiness and a scatter of all 5 visits come in a later step.
   daySummary: {
-    async enter() {
+    enter() {
       game.customer = null;
       updateHud();
-      await showPrompt(`That's all ${VISITS_PER_DAY} visitors for day ${game.day}! (The day summary comes in a later step.)`, 'Start the next day');
-      game.day++;
-      game.visit = 0;
-      game.results = [];
-      game.order = shuffled(CUSTOMERS.map(c => c.id));
-      go('arriving');
     }
   }
 };
+
+/* The trigger for the next customer. The scoring step will call this with
+   something like { chosen: 'siam', happiness: 82, stars: 4 }. */
+function finishVisit(result = {}) {
+  if (game.state !== 'choosing') return;
+  game.results.push(Object.assign({ customer: game.customer.id, cats: game.cats, chosen: game.chosen, asked: game.askedIndex }, result));
+  go('nextVisit');
+}
+window.finishVisit = finishVisit;
 
 function go(name) {
   game.state = name;
@@ -182,7 +185,6 @@ function say(speaker, text, note) {
     advance = () => {
       if (typing) return finish();     // first click completes the line
       advance = null;
-      CafeAudio.pop();
       resolve();
     };
   });
@@ -202,7 +204,7 @@ function choose(labels) {
       b.type = 'button';
       b.className = 'btn choice';
       b.textContent = label;
-      b.addEventListener('click', () => { CafeAudio.pop(); ui.choices.hidden = true; resolve(i); });
+      b.addEventListener('click', () => { ui.choices.hidden = true; resolve(i); });
       return b;
     }));
     ui.choices.hidden = false;
@@ -211,21 +213,8 @@ function choose(labels) {
   });
 }
 
-function showBox() { ui.box.hidden = false; ui.prompt.hidden = true; }
+function showBox() { ui.box.hidden = false; }
 function hideBox() { ui.box.hidden = true; advance = null; window.scene.setTalking(false); }
-
-// A small panel at the top with one button (used by the stubs).
-function showPrompt(text, buttonLabel) {
-  return new Promise(resolve => {
-    hideBox();
-    ui.promptText.textContent = text;
-    ui.promptBtn.textContent = buttonLabel;
-    ui.prompt.hidden = false;
-    announce(text);
-    ui.promptBtn.focus();
-    ui.promptBtn.onclick = () => { CafeAudio.pop(); ui.prompt.hidden = true; resolve(); };
-  });
-}
 
 /* ───────────── notepad: what the visitor said ───────────── */
 function openNotepad(c) {
@@ -272,7 +261,7 @@ ui.next.addEventListener('click', e => { e.stopPropagation(); if (advance) advan
 
 // Click anywhere on the scene (not on a button or the notepad) to continue.
 document.addEventListener('click', e => {
-  if (e.target.closest('button, .notepad, .overlay, .prompt')) return;
+  if (e.target.closest('button, .notepad, .overlay')) return;
   if (advance) advance();
 });
 document.addEventListener('keydown', e => {
@@ -284,8 +273,9 @@ document.addEventListener('keydown', e => {
 
 function renderMute() {
   const m = CafeAudio.isMuted();
-  ui.mute.textContent = m ? 'Sound off' : 'Sound on';
   ui.mute.setAttribute('aria-pressed', String(m));
+  ui.mute.setAttribute('aria-label', m ? 'Sound is off. Turn sound on' : 'Sound is on. Turn sound off');
+  ui.mute.title = m ? 'Sound off' : 'Sound on';
 }
 ui.mute.addEventListener('click', () => { CafeAudio.setMuted(!CafeAudio.isMuted()); renderMute(); });
 renderMute();

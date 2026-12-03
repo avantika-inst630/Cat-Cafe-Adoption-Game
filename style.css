@@ -58,11 +58,19 @@ body {
 }
 .hud { padding: 10px 28px; font-size: 1.3rem; }
 .mute {
-  padding: 8px 20px;
-  font: inherit; font-size: 1.1rem; color: var(--ink-soft);
+  display: grid; place-items: center;
+  width: 52px; height: 46px; padding: 0;
   background: none; border: 0; cursor: pointer;
+  transition: transform 120ms;
 }
-.mute[aria-pressed="true"] { text-decoration: line-through; }
+.mute:hover { transform: rotate(-4deg); }
+.mute svg path {
+  fill: none; stroke: var(--ink); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.mute svg .spk { fill: var(--rose); }
+.mute .off, .mute[aria-pressed="true"] .on { display: none; }
+.mute[aria-pressed="true"] .off { display: inline; }
 .mute:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
 .hud::before, .hud::after, .mute::before, .mute::after { border-radius: 999px; }
 
@@ -176,19 +184,6 @@ body {
 .notepad li { padding-left: 0.8em; text-indent: -0.8em; animation: jot 400ms ease-out both; }
 .notepad li::before { content: "• "; color: #A5554F; }
 
-/* stub prompt, bottom centre */
-.prompt {
-  position: fixed; z-index: 2;
-  bottom: 24px; left: 50%;
-  width: min(620px, calc(100% - 32px));
-  padding: 16px 26px;
-  transform: translateX(-50%);
-  display: flex; align-items: center; gap: 18px;
-  font-size: 1.15rem;
-}
-.prompt p { margin: 0; flex: 1; }
-.prompt .btn { flex: none; font-size: 1.15rem; padding: 8px 22px; }
-
 @media (max-width: 640px) {
   .notepad { top: 78px; right: 12px; width: 52vw; font-size: 0.95rem; padding: 14px 16px; }
   .notepad h2 { font-size: 1.15rem; }
@@ -224,5 +219,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .popup, .dialogue, .notepad, .notepad li { animation: none; }
-  .btn { transition: none; }
+  .btn, .mute { transition: none; }
 }

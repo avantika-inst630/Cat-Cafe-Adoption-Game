@@ -877,8 +877,11 @@ function drawPerson(L, mouthOpen) {
   const carry = has('carrier');
   [-1, 1].forEach(s => {
     const rot = carry ? s * 0.28 : -s * 0.06;
-    ink(ellipsePath(s * (carry ? 96 : 104) * W, -222, 42, 150, 18, rot), L.top);
-    const hx = carry ? s * 74 : s * 110 * W, hyy = carry ? -152 : -140;
+    if (has('tshirt')) {                             // bare arm with a short sleeve over the top
+      ink(ellipsePath(s * 118 * W, -206, 32, 136, 18, -s * 0.1), L.skin, { w: 2.4 });
+      ink(polyPath([[s * 80 * W, -306], [s * 116 * W, -290], [s * 136 * W, -244], [s * 100 * W, -226]], 10), L.top);
+    } else ink(ellipsePath(s * (carry ? 96 : 104) * W, -222, 42, 150, 18, rot), L.top);
+    const hx = carry ? s * 74 : s * (has('tshirt') ? 124 : 110) * W, hyy = carry ? -152 : -140;
     if (!carry) ink(ellipsePath(hx, hyy, 30, 32, 14), L.skin, { w: 2.2 });
   });
   if (carry) drawCarrier(L);
@@ -902,6 +905,11 @@ function drawPerson(L, mouthOpen) {
   if (mouthOpen) ink(ellipsePath(0, hy + 30, 14, 10, 12), '#B5585A', { w: 2, amp: 0.3 });
   else ink(arcPath(0, hy + 22, 9, 0.25, PI - 0.25, 8), null, { open: true, w: 2.4, amp: 0.3 });
 
+  if (has('glasses')) {
+    [-1, 1].forEach(s => ink(rrectPath(s * 22 - 15, hy - 11, 30, 25, 9), null, { w: 2.6, amp: 0.3 }));
+    ink(arcPath(0, hy + 2, 8, PI * 1.15, PI * 1.85, 5), null, { open: true, w: 2.4, amp: 0.2 });   // bridge
+    [-1, 1].forEach(s => ink([[s * 37, hy - 4], [s * 56, hy - 6]], null, { open: true, w: 2.4, amp: 0.2 }));   // arms
+  }
   drawHairFront(L, hy);
   if (has('hoops')) [-1, 1].forEach(s => ink(ellipsePath(s * 58, hy + 26, 12, 14, 10), null, { w: 2.2, col: '#C9932E', amp: 0.2 }));
 }
@@ -976,7 +984,8 @@ function drawOutfit(L, has) {
     ink(rrectPath(-58, -176, 116, 52, 16), L.topDeep, { w: 2.2 });
     [-1, 1].forEach(s => ink(polyPath([[s * 66, -310], [s * 80, -308], [s * 90, -196], [s * 76, -196]], 10), C.rose, { w: 2 }));
   }
-  if (has('tote') || (!L.inner && !has('pearls') && !has('backpack'))) {   // open jacket with a zip / lapels
+  if (has('tshirt')) ink(arcPath(0, -318, 26, 0.25, PI - 0.25, 10), null, { open: true, w: 2.4, amp: 0.3 });   // crew neck
+  if (has('tote') || (!L.inner && !has('pearls') && !has('backpack') && !has('tshirt'))) {   // open jacket with a zip / lapels
     line2([[0, -312], [0, -98]]);
   }
   if (has('headphones')) {
@@ -1087,18 +1096,8 @@ window.scene = {
     await wait(1150);
   },
 
-  // The reverse: out through the door, which closes after them.
-  async walkOut() {
-    if (!visitor) return;
-    swingDoor(1, 650);
-    await wait(400);
-    moveVisitor(0, 2200);
-    await wait(2250);
-    visitor.behindDoor = true;
-    swingDoor(0, 700);
-    await wait(750);
-    visitor = null;
-  },
+  // Clear the visitor away (used when the next customer is let in).
+  clearVisitor() { visitor = null; },
 
   setTalking(v) { talking = v; },
   showCats(v) { catsVisible = v; },
