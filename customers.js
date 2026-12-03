@@ -54,7 +54,7 @@ const CUSTOMERS = [
     temperament: ['Calm', 'Intelligent', 'Gentle'],
     intro: 'The bell jingles. A woman in a plum coat and a string of pearls sweeps in and takes in the whole room at once.',
     greet: [
-      { text: 'Good morning, darling! Emma. I’m here for number seven.' },
+      { text: 'Good morning, darling! Emma. I’m ready to adopt my seventh child.' },
       { text: 'Hello, hello! Emma. Six cats at home, and room on the chaise for one more.' }
     ],
     opening: [
@@ -96,9 +96,9 @@ const CUSTOMERS = [
       { trait: 'grooming',        target: 1, weight: 2 }
     ],
     temperament: ['Affectionate', 'Gentle', 'Sweet'],
-    intro: 'A girl in a mint hoodie hovers at the door, checks a folded list, and steps inside.',
+    intro: 'A young girl in a mint hoodie hovers at the door, checks a folded list, and steps inside.',
     greet: [
-      { text: 'Hi! Um, I’m Yue. This is my first cat ever, so I made a list.' },
+      { text: 'Hi! Um, I’m Yue. This is going to be my first cat ever, so I made a list.' },
       { text: 'Hi, I’m Yue! I have wanted a cat since I was five. My parents finally said yes!' }
     ],
     opening: [
@@ -115,8 +115,8 @@ const CUSTOMERS = [
       {
         label: 'What’s on your list?',
         reply: [
-          { text: 'Number one: okay with kids. My brother Leo is six and he won’t leave it alone.', note: 'Must be fine with kids (Leo, 6)' },
-          { text: 'Number two: easy to look after. I’m doing the brushing myself and I don’t want to get it wrong.', note: 'Easy to brush and care for' }
+          { text: 'Number one: okay with kids. My brother Leo is six and loves to hold and hug everything.', note: 'Must be fine with kids (Leo, 6)' },
+          { text: 'Number two: easy to look after. I promised my parents that I'm going to be responsible for taking care of my cat.', note: 'Easy to care for' }
         ]
       }
     ],
