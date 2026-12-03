@@ -32,7 +32,13 @@
 
   <div class="hud-row">
     <div class="panel hud" id="hud">Day 1</div>
-    <button type="button" class="panel mute" id="mute-btn" aria-pressed="false">Sound on</button>
+    <button type="button" class="panel mute" id="mute-btn" aria-pressed="false" aria-label="Sound is on. Turn sound off" title="Sound on">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <path class="spk" d="M5 12.5h5l7-6v19l-7-6H5z"/>
+        <path class="on" d="M21 11.5c2 2.6 2 6.4 0 9M24.5 8.5c3.6 4.3 3.6 10.7 0 15"/>
+        <path class="off" d="M21.5 12.5l7 7M28.5 12.5l-7 7"/>
+      </svg>
+    </button>
   </div>
 
   <!-- Pop-up -->
@@ -58,11 +64,6 @@
     <button type="button" class="next" id="next-btn" aria-label="Continue" hidden>click to continue ▸</button>
   </div>
 
-  <!-- Small prompt panel (used by the steps that are still stubs) -->
-  <div class="panel prompt" id="prompt" hidden>
-    <p id="prompt-text"></p>
-    <button type="button" class="btn" id="prompt-btn"></button>
-  </div>
 
   <p class="sr-only" id="status" aria-live="polite"></p>
 
