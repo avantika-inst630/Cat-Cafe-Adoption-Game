@@ -281,5 +281,5 @@ ui.mute.addEventListener('click', () => { CafeAudio.setMuted(!CafeAudio.isMuted(
 renderMute();
 
 /* ───────────── start ───────────── */
-game.order = shuffled(customers.map(c => c.id));
+game.order = shuffled(CUSTOMERS.map(c => c.id));
 go('closed');
