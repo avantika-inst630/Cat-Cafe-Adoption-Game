@@ -65,12 +65,21 @@
   </div>
 
 
+  <!-- The card that pops up over a cat while you choose: who they are and what they're like.
+       (The radar chart joins it in the scoring step.) -->
+  <div class="panel cat-card" id="cat-card" hidden>
+    <p class="cat-name" id="card-name"></p>
+    <p class="cat-breed" id="card-breed"></p>
+    <ul class="cat-traits" id="card-traits"></ul>
+  </div>
+
   <p class="sr-only" id="status" aria-live="polite"></p>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js"></script>
   <script src="breed-colors.js"></script>
   <script src="customers.js"></script>
+  <script src="match.js"></script>
   <script src="audio.js"></script>
   <script src="sketch.js"></script>
   <script src="story.js"></script>

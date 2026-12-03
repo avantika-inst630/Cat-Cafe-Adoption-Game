@@ -46,6 +46,7 @@ let boilT = 0, shapeId = 0;     // wobble state
 let grain;                      // paper-grain image, built once per window size
 let cats = [], hearts = [], drops = [];
 let catsVisible = false;        // the three cats on offer stay out of sight until it is time to choose
+let catsPickable = false;       // clicking a cat picks it (only while choosing)
 let hideoutsVisible = true;     // ...but three cats are (badly) hiding around the café
 // The hiding cat behind the books. (The litter-box cat and the curtain cat are just ears and tails.)
 const HIDERS = {
@@ -74,8 +75,8 @@ function setup() {
   if (GALLERY) document.querySelectorAll('.overlay, .hud').forEach(el => { el.hidden = true; el.style.display = 'none'; });
   buildGrain();
 
-  // Placeholder until the matching engine exists: three random breeds
-  // (or the ones named in ?breeds=…). The game can swap them with setCatBreeds().
+  // Three random breeds to start with (or the ones named in ?breeds=…).
+  // story.js swaps in the matching engine's picks with setCatBreeds() when it is time to choose.
   const asked = (PARAMS.get('breeds') || '').split(',').map(s => s.trim()).filter(Boolean);
   setCatBreeds(asked.length ? asked : shuffleIds(BREED_IDS.slice()).slice(0, 3));
 
@@ -718,11 +719,11 @@ function drawBreedTag(c) {
   pop();
 }
 
-// Swap the cats on the counter, e.g. setCatBreeds(['siam', 'beng', 'bomb']).
-function setCatBreeds(ids) {
+// Swap the cats on the counter, e.g. setCatBreeds(['siam', 'beng', 'bomb'], ['Mochi', 'Bean', 'Soot']).
+function setCatBreeds(ids, names = CAT_NAMES) {
   cats = ids.slice(0, 3).map((id, i) => ({
-    breed: id, coat: coatFor(id), name: CAT_NAMES[i % CAT_NAMES.length],
-    slot: i - 1, x: 0, y: 135, size: 1, hover: 0, bounce: 0, happyUntil: 0
+    breed: id, coat: coatFor(id), name: names[i % names.length],
+    slot: i - 1, x: 0, y: 100, size: 1, hover: 0, bounce: 0, happyUntil: 0
   }));
 }
 window.setCatBreeds = setCatBreeds;
@@ -1079,22 +1080,41 @@ function watchPointer() {
     pointer.overUI = !!e.target.closest('.panel, .btn');
   };
 
+  // story.js listens for these two: 'cat-hover' (to show the cat's card) and 'cat-picked'.
+  let hovered = null;
+  const catUnderPointer = () => (pointer.overUI || !catsVisible) ? null
+    : cats.find(c => dist(pointer.lx, pointer.ly, c.x, c.y - 72) < 72 * c.size) || null;
+
   window.addEventListener('pointermove', e => {
     update(e);
-    document.body.style.cursor = cats.some(c => c.isNear) ? 'pointer' : '';
+    const c = catUnderPointer();
+    document.body.style.cursor = c && catsPickable ? 'pointer' : '';
+    if (c !== hovered) {
+      hovered = c;
+      window.dispatchEvent(new CustomEvent('cat-hover', { detail: c ? catOnScreen(c) : null }));
+    }
   });
 
   window.addEventListener('pointerdown', e => {
     update(e);
-    if (pointer.overUI || !catsVisible) return;
-    cats.forEach(c => {
-      if (dist(pointer.lx, pointer.ly, c.x, c.y - 72) < 72 * c.size) {
-        c.bounce = 1;
-        c.happyUntil = millis() / 1000 + 1.4;
-        burst(c, 5);
-      }
-    });
+    const c = catUnderPointer();
+    if (!c || !catsPickable) return;
+    window.dispatchEvent(new CustomEvent('cat-picked', { detail: { breed: c.breed } }));
   });
+}
+
+// Where a cat is on the page, in CSS pixels (for the hover card).
+function catOnScreen(c) {
+  return { breed: c.breed, name: c.name, x: cx + c.x * S, top: floorY + (c.y - 170 * c.size) * S, bottom: floorY + (c.y + 46) * S };
+}
+
+// A happy hop and a few hearts.
+function cheer(id, n = 5) {
+  const c = cats.find(c => c.breed === id);
+  if (!c) return;
+  c.bounce = 1;
+  c.happyUntil = millis() / 1000 + 1.6;
+  burst(c, n);
 }
 
 // game.js calls this when the player closes the pop-up.
@@ -1127,7 +1147,11 @@ window.scene = {
   clearVisitor() { visitor = null; },
 
   setTalking(v) { talking = v; },
-  showCats(v) { catsVisible = v; },
+  showCats(v) { catsVisible = v; if (!v) catsPickable = false; },
+  setPickable(v) { catsPickable = v; },
+  cheer,
+  // The cat's spot on the page, for the hover card when choosing with the keyboard.
+  catOnScreen(id) { const c = cats.find(c => c.breed === id); return c ? catOnScreen(c) : null; },
   showHideouts(v) { hideoutsVisible = v; },
   setCatBreeds
 };
