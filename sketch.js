@@ -1,6 +1,9 @@
 /* ──────────────────────────────────────────────────────────────
-   The Cat Cafe · page 1 · sketch.js
-   A hand-drawn front door, drawn live with p5.js (global mode).
+   The Cat Cafe · sketch.js
+   The café scene, drawn live with p5.js (global mode): the front door,
+   the cats' food bowls and litter box, the visitors walking in, and
+   (later, while choosing) the three cats.
+   story.js drives it through window.scene (see the bottom of this file).
 
    p5 in one breath:
      setup()  runs once   → make the canvas, create the cats, paper grain
@@ -42,6 +45,17 @@ let S = 1, cx = 0, floorY = 0;
 let boilT = 0, shapeId = 0;     // wobble state
 let grain;                      // paper-grain image, built once per window size
 let cats = [], hearts = [], drops = [];
+let catsVisible = false;        // the three cats on offer stay out of sight until it is time to choose
+let hideoutsVisible = true;     // ...but three cats are (badly) hiding around the café
+// The hiding cats: one in the litter box, one behind the books. (The third is just a tail by the curtains.)
+const HIDERS = {
+  litter: { coat: coatFor('rblu'), x: 0, y: 0, size: 0.45, hover: 0, bounce: 0, happyUntil: 0, showTag: false },
+  books:  { coat: coatFor('jbob'), x: 0, y: 0, size: 0.72, hover: 0, bounce: 0, happyUntil: 0, showTag: false }
+};
+const TAIL_COAT = { fur: '#E8A15A', mark: '#B86B35' };   // the ginger tabby behind the curtain
+let visitor = null;             // the customer currently in the café (see "visitors" below)
+let talking = false;            // the visitor's mouth moves while their line types out
+const door = { from: 0, to: 0, t0: 0, dur: 1 };   // 0 = shut, 1 = swung open
 let canvasEl;
 const pointer = { x: -999, y: -999, lx: -999, ly: -999, overUI: false };
 
@@ -113,7 +127,10 @@ function draw() {
   drawDoor(t);
   drawLightSpill();
   drawMat();
-  cats.forEach(c => drawCat(c, t));
+  drawFeeder();
+  drawLitterBox();
+  if (visitor && !visitor.behindDoor) drawVisitor();
+  if (catsVisible) cats.forEach(c => drawCat(c, t));
   drawHearts();
   pop();
 
@@ -312,16 +329,22 @@ function drawWindow(t) {
   ink([[wx, base], [wx, base - h - w / 2]], null, { open: true, w: 3 });                 // cross bars
   ink([[wx - w / 2, base - 110], [wx + w / 2, base - 110]], null, { open: true, w: 3 });
 
-  // curtains (left mirrors right)
+  if (hideoutsVisible) drawCurtainTail(wx);
+
+  // curtains (left mirrors right), hanging from a rod above the window
   [-1, 1].forEach(s => {
     const pts = [
-      ...bez([wx + s * 144, -345], [wx + s * 114, -323], [wx + s * 96, -258], [wx + s * 104, -178]),
+      [wx + s * 150, -368],
+      ...bez([wx + s * 124, -368], [wx + s * 108, -326], [wx + s * 96, -258], [wx + s * 104, -178]),
       ...bez([wx + s * 104, -178], [wx + s * 108, -138], [wx + s * 88, -84], [wx + s * 82, -36]),
       [wx + s * 148, -36]
     ];
     ink(polyPath(pts, 12), C.rose);
     ink(ellipsePath(wx + s * 101, -172, 26, 15, 14), C.sand, { w: 2 });                     // tie-back
   });
+  ink(rrectPath(wx - 176, -378, 352, 12, 6), C.wood, { w: 2.4 });                           // curtain rod
+  [-1, 1].forEach(s => ink(ellipsePath(wx + s * 182, -372, 18, 18, 12), C.mustard, { w: 2.2 }));   // finials
+  [-136, -116, -96, 96, 116, 136].forEach(dx => ink(ellipsePath(wx + dx, -366, 12, 12, 10), null, { w: 2, amp: 0.3 }));  // rings
 
   // sill and a little plant
   ink(rrectPath(wx - 142, base + 2, 284, 24, 8), C.wood);
@@ -329,6 +352,24 @@ function drawWindow(t) {
   const sway = sin(t * 1.2) * 0.05 * IDLE;
   [[-0.5, 0], [0.4, 0], [0, -6]].forEach(([r, dy], i) => {
     ink(ellipsePath(wx - 36 + r * 20, base - 56 + dy, 18, 46, 16, r + sway), i === 2 ? C.sageDeep : C.sage, { w: 2.2 });
+  });
+}
+
+// A ginger tabby tail curling out from behind the left curtain.
+function drawCurtainTail(wx) {
+  const pts = [...bez([wx - 118, -70], [wx - 150, -78], [wx - 186, -96], [wx - 178, -132], 14),
+               ...bez([wx - 178, -132], [wx - 172, -156], [wx - 150, -150], [wx - 156, -136], 8).slice(1)];
+  push();
+  noFill(); strokeCap(ROUND); strokeJoin(ROUND);
+  const path = () => { beginShape(); pts.forEach(([x, y]) => vertex(x, y)); endShape(); };
+  stroke(INK); strokeWeight(23); path();                       // ink outline
+  stroke(TAIL_COAT.fur); strokeWeight(17); path();             // fur
+  pop();
+  // stripes across the tail
+  [2, 5, 8, 11, 16].forEach(i => {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+    const nx = -(by - ay), ny = bx - ax, l = Math.hypot(nx, ny) || 1;
+    ink([[ax - nx / l * 7, ay - ny / l * 7], [ax + nx / l * 7, ay + ny / l * 7]], null, { open: true, w: 3, col: TAIL_COAT.mark, amp: 0.3 });
   });
 }
 
@@ -345,6 +386,13 @@ function drawShelf(t) {
   ink(ellipsePath(x0 + 36, y1 - 76, 18, 50, 16, -0.5), C.sage, { w: 2.2 });
   ink(ellipsePath(x0 + 68, y1 - 76, 18, 50, 16, 0.5), C.sageDeep, { w: 2.2 });
   ink(ellipsePath(x0 + 52, y1 - 84, 18, 56, 16, 0), C.sage, { w: 2.2 });
+
+  // a calico "hiding" behind the books: ears, round sides and tail give it away
+  if (hideoutsVisible) {
+    const c = HIDERS.books;
+    c.x = x0 + 194; c.y = y1;          // shifted right so one eye peeks past the books
+    drawCat(c, t);
+  }
 
   // books
   ink(rrectPath(x0 + 128, y1 - 28, 84, 28, 4), C.mustard, { w: 2.2 });
@@ -377,6 +425,16 @@ function drawDoor(t) {
   }
 
   ink(archPath(0, 0, 272, 300), C.wood);                  // frame
+
+  // the door swings open on its left hinge: squash it sideways towards x = -112
+  const open = doorAmount();
+  if (open > 0.001) drawOutside();
+  if (visitor && visitor.behindDoor) drawVisitor();
+  push();
+  translate(-112, 0);
+  scale(1 - 0.84 * open, 1);
+  translate(112, 0);
+
   ink(archPath(0, 0, 224, 296), C.sage);                  // door panel
 
   // glass: dull and rainy at first, warm and golden once the sign says OPEN
@@ -403,6 +461,22 @@ function drawDoor(t) {
   ink(ellipsePath(84, -112, 18, 18, 12), C.mustard, { w: 2.2 });           // door knob
 
   drawSign(t);
+  pop();
+}
+
+// What you see through the open door: sky, a hedge, the pavement.
+function drawOutside() {
+  const hole = archPath(0, 0, 224, 296);
+  ink(hole, '#DCEBEA', { w: 2.2 });
+  push();
+  clipTo(hole);
+  noStroke();
+  fill(255, 250, 225, 210); ellipse(48, -330, 74, 74);                 // sun
+  fill(C.sageDark); ellipse(-70, -80, 120, 60); ellipse(66, -84, 130, 66);  // hedges
+  fill('#E9D9C2'); rect(-120, -60, 240, 70);                          // pavement
+  stroke(74, 47, 41, 60); strokeWeight(2);
+  line(-120, -60, 120, -60); line(-40, -60, -60, 0); line(40, -60, 60, 0);
+  pop();
 }
 
 function easeOutBack(x) {
@@ -477,7 +551,7 @@ function drawMat() {
 /* ───────────── the cats ───────────── */
 function updateCats() {
   cats.forEach(c => {
-    const near = !pointer.overUI && dist(pointer.lx, pointer.ly, c.x, c.y - 72) < 72 * c.size;
+    const near = catsVisible && !pointer.overUI && dist(pointer.lx, pointer.ly, c.x, c.y - 72) < 72 * c.size;
     c.isNear = near;
     c.hover += ((near ? 1 : 0) - c.hover) * 0.2;
     c.bounce *= 0.92;
@@ -668,6 +742,270 @@ function shuffleIds(a) {
   return a;
 }
 
+/* ───────────── the cats' corner: food, water, litter ─────────────
+   Signs of cats without a cat in sight. */
+function drawFeeder() {
+  const x = -330, y = 40;
+  ink(rrectPath(x - 92, y - 6, 184, 40, 16), C.rose, { w: 2.2 });             // placemat
+  ink(ellipsePath(x + 66, y + 16, 22, 10, 10), null, { w: 1.6, inkAlpha: 120, amp: 0.3 });   // fish doodle
+  ink(polyPath([[x + 76, y + 16], [x + 85, y + 10], [x + 85, y + 22]], 6), null, { w: 1.6, inkAlpha: 120, amp: 0.3 });
+  drawBowl(x - 38, y + 12, C.cream, 'kibble');
+  drawBowl(x + 22, y + 12, C.tealDeep, 'water');
+}
+
+function drawBowl(bx, by, col, what) {
+  ink(polyPath([[bx - 30, by - 14], [bx + 30, by - 14], [bx + 22, by + 8], [bx - 22, by + 8]], 8), col, { w: 2.2 });
+  ink(ellipsePath(bx, by - 14, 62, 14, 18), what === 'water' ? '#E4F1EF' : '#C9976C', { w: 2 });
+  noStroke();
+  if (what === 'kibble') {
+    fill('#8A5A3C');
+    [[-16, -16], [-6, -18], [5, -15], [15, -17], [0, -12], [-10, -12], [10, -12]].forEach(([dx, dy]) => ellipse(bx + dx, by + dy, 8, 5));
+  } else {
+    fill(255, 255, 255, 190);
+    ellipse(bx - 10, by - 15, 18, 4);
+  }
+}
+
+function drawLitterBox() {
+  const x = 340, y = 46;
+  // scoop leaning against the right side
+  ink(polyPath([[x + 84, y - 50], [x + 93, y - 52], [x + 110, y + 6], [x + 101, y + 8]], 10), C.mustard, { w: 2 });
+  ink(polyPath([[x + 96, y + 2], [x + 122, y - 6], [x + 132, y + 24], [x + 106, y + 30]], 10), C.mustard, { w: 2 });
+  ink(polyPath([[x - 84, y - 30], [x + 84, y - 30], [x + 76, y - 14], [x - 76, y - 14]], 14), '#EFE1C8', { w: 2.2 });   // litter
+  noStroke(); fill(160, 130, 100, 120);
+  [[-50, -24], [-22, -20], [6, -25], [30, -21], [58, -24], [-64, -19], [44, -18]].forEach(([dx, dy]) => ellipse(x + dx, y + dy, 4, 3));
+  if (hideoutsVisible) {                          // a grey cat peeking over the rim
+    const c = HIDERS.litter;
+    c.x = x - 18; c.y = y - 4;
+    drawCat(c, 0);
+  }
+  ink(polyPath([[x - 88, y - 20], [x + 88, y - 20], [x + 80, y + 24], [x - 80, y + 24]], 14), C.tealDeep);   // tray
+  ink(linePath([[x - 70, y - 6], [x + 70, y - 6]], 16), null, { open: true, w: 1.8, inkAlpha: 90 });
+  // a few stray grains and a trail of paw prints heading off-stage
+  fill(160, 130, 100, 110);
+  [[-96, 30], [-104, 18], [92, 32]].forEach(([dx, dy]) => ellipse(x + dx, y + dy, 4, 3));
+  [[150, 40], [196, 26], [242, 44]].forEach(([dx, dy], i) => drawPawPrint(x + dx, y + dy, i % 2 ? -0.2 : 0.2));
+}
+
+function drawPawPrint(px, py, r) {
+  push();
+  translate(px, py); rotate(r);
+  noStroke(); fill(74, 47, 41, 55);
+  ellipse(0, 4, 14, 11);
+  [[-8, -5], [-3, -9], [3, -9], [8, -5]].forEach(([dx, dy]) => ellipse(dx, dy, 5, 6));
+  pop();
+}
+
+/* ───────────── visitors ─────────────
+   A visitor walks from the doorway (depth 0, small) to just behind where the
+   cats will sit (depth 1, full size). Everything eases in and out; the only
+   extra motion is a small step bob while walking and the mouth while talking. */
+const easeInOut = x => (x < 0.5 ? 4 * x * x * x : 1 - pow(-2 * x + 2, 3) / 2);
+
+function doorAmount() {
+  const p = constrain((millis() - door.t0) / door.dur, 0, 1);
+  return lerp(door.from, door.to, easeInOut(p));
+}
+function swingDoor(to, ms) {
+  door.from = doorAmount(); door.to = to; door.t0 = millis(); door.dur = REDUCED ? 1 : ms;
+}
+
+function visitorDepth() {
+  const v = visitor;
+  const p = constrain((millis() - v.t0) / v.dur, 0, 1);
+  return { d: lerp(v.from, v.to, easeInOut(p)), walking: p < 1 && v.from !== v.to ? p : -1 };
+}
+function moveVisitor(to, ms) {
+  const d = visitorDepth().d;
+  Object.assign(visitor, { from: d, to, t0: millis(), dur: REDUCED ? 1 : ms });
+}
+
+function drawVisitor() {
+  const { d, walking } = visitorDepth();
+  const L = visitor.def.look;
+  const k = lerp(0.5, 1, d) * (L.height || 1);
+  const bob = walking >= 0 ? -abs(sin(walking * PI * 6)) * 5 * M : 0;
+  const mouthOpen = talking && !REDUCED && floor(millis() / 140) % 2 === 0;
+  push();
+  translate(0, lerp(-2, 96, d) + bob);
+  scale(k);
+  drawPerson(L, mouthOpen);
+  pop();
+}
+
+/* drawPerson(look, mouthOpen)
+   One portrait recipe for everybody, in the same ink-and-wash style as the
+   cats: feet at (0, 0), about 450 units tall. `look` comes from customers.js. */
+function drawPerson(L, mouthOpen) {
+  const has = e => (L.extras || []).includes(e);
+  const hy = -378;                                   // centre of the head
+  const W = 0.94 + 0.06 * (L.height || 1);           // shorter people are a touch narrower
+
+  noStroke(); fill(107, 74, 62, 40);
+  ellipse(0, 2, 180, 18);                            // shadow
+
+  [-1, 1].forEach(s => {                             // legs and shoes
+    ink(rrectPath(s * 30 - 16, -104, 32, 96, 12), L.legs, { w: 2.4 });
+    ink(ellipsePath(s * 36, -10, 52, 22, 16), L.shoes, { w: 2.4 });
+  });
+
+  drawHairBack(L, hy);
+  ink(rrectPath(-17, hy + 46, 34, 44, 10), L.skin, { w: 2.2 });       // neck
+  if (has('backpack')) {                                               // hood behind the neck
+    ink(ellipsePath(0, -314, 150, 38, 20), L.topDeep, { w: 2.2 });
+  }
+
+  // body: soft shoulders, flaring a little to the hem
+  const body = [
+    ...bez([-52 * W, -312], [-84 * W, -308], [-100 * W, -290], [-102 * W, -252]),
+    ...bez([-102 * W, -252], [-104 * W, -200], [-110 * W, -140], [-112 * W, -96]),
+    ...bez([112 * W, -96], [110 * W, -140], [104 * W, -200], [102 * W, -252]),
+    ...bez([102 * W, -252], [100 * W, -290], [84 * W, -308], [52 * W, -312])
+  ];
+  ink(polyPath(body, 14), L.top);
+  drawOutfit(L, has);
+
+  if (L.hairStyle === 'braid') {                     // braid over the right shoulder
+    for (let i = 0; i < 5; i++) {
+      ink(ellipsePath(50 + i * 5, hy + 70 + i * 24, 26 - i, 30, 14, 0.2), L.hair, { w: 2 });
+    }
+    ink(ellipsePath(76, hy + 186, 16, 10, 10), C.rose, { w: 1.8 });
+    ink(polyPath([[70, hy + 190], [84, hy + 190], [88, hy + 212], [66, hy + 212]], 8), L.hair, { w: 1.8 });
+  }
+
+  // arms: hanging at the sides, or holding the cat carrier in front
+  const carry = has('carrier');
+  [-1, 1].forEach(s => {
+    const rot = carry ? s * 0.28 : -s * 0.06;
+    ink(ellipsePath(s * (carry ? 96 : 104) * W, -222, 42, 150, 18, rot), L.top);
+    const hx = carry ? s * 74 : s * 110 * W, hyy = carry ? -152 : -140;
+    if (!carry) ink(ellipsePath(hx, hyy, 30, 32, 14), L.skin, { w: 2.2 });
+  });
+  if (carry) drawCarrier(L);
+  if (has('tote')) drawTote();
+
+  // head
+  [-1, 1].forEach(s => ink(ellipsePath(s * 57, hy + 6, 18, 26, 12), L.skin, { w: 2.2 }));   // ears
+  ink(ellipsePath(0, hy, 116, 128, 30), L.skin);
+  if (has('beard')) drawBeard(L, hy, 175, true);
+  if (has('stubble')) drawBeard(L, hy, 90, false);
+
+  // face
+  noStroke();
+  [-1, 1].forEach(s => {
+    fill('#2B1A14'); ellipse(s * 22, hy + 2, 9, 12);
+    fill(255); ellipse(s * 22 + 1.6, hy - 1.5, 3.2, 3.2);
+    fill(240, 140, 140, 95); ellipse(s * 35, hy + 20, 20, 10);           // blush
+    ink(arcPath(s * 22, hy - 4, 13, PI * 1.3, PI * 1.7, 6), null, { open: true, w: 3, col: L.brow || L.hair, amp: 0.3 });   // soft arched brows
+  });
+  ink(arcPath(0, hy + 9, 4, 0.4, PI - 0.4, 5), null, { open: true, w: 2, amp: 0.2, inkAlpha: 170 });   // nose
+  if (mouthOpen) ink(ellipsePath(0, hy + 30, 14, 10, 12), '#B5585A', { w: 2, amp: 0.3 });
+  else ink(arcPath(0, hy + 22, 9, 0.25, PI - 0.25, 8), null, { open: true, w: 2.4, amp: 0.3 });
+
+  drawHairFront(L, hy);
+  if (has('hoops')) [-1, 1].forEach(s => ink(ellipsePath(s * 58, hy + 26, 12, 14, 10), null, { w: 2.2, col: '#C9932E', amp: 0.2 }));
+}
+
+function drawHairBack(L, hy) {
+  switch (L.hairStyle) {
+    case 'bun':   ink(ellipsePath(0, hy - 64, 58, 48, 20), L.hair); break;
+    case 'bangs': ink(rrectPath(-70, hy - 50, 140, 130, 44), L.hair); break;
+    case 'braid': ink(ellipsePath(0, hy - 2, 132, 142, 30), L.hair); break;
+  }
+}
+
+function drawHairFront(L, hy) {
+  const top = (a0, a1, w = 126, h = 140, dy = 0) => {
+    const pts = [];
+    for (let i = 0; i <= 20; i++) { const a = a0 + ((a1 - a0) * i) / 20; pts.push([cos(a) * w / 2, hy + dy + sin(a) * h / 2]); }
+    return pts;
+  };
+  let pts;
+  switch (L.hairStyle) {
+    case 'bun':     // swept back with a side part
+      pts = [...top(PI + 0.05, TWO_PI - 0.05), ...bez([60, hy - 6], [40, hy - 30], [24, hy - 40], [12, hy - 40]), ...bez([12, hy - 40], [-20, hy - 36], [-48, hy - 24], [-60, hy - 6])];
+      break;
+    case 'bangs':   // straight fringe, hair framing the face
+      pts = [...top(PI - 0.32, TWO_PI + 0.32), [52, hy + 22], [46, hy - 18]];
+      for (let i = 0; i <= 6; i++) pts.push([44 - i * 88 / 6, hy - 22 + (i % 2 ? 4 : 0)]);
+      pts.push([-46, hy - 18], [-52, hy + 22]);
+      break;
+    case 'wavy':    // short and wavy
+      pts = [...top(PI + 0.12, TWO_PI - 0.12, 128, 142)];
+      for (let i = 0; i <= 8; i++) pts.push([58 - i * 116 / 8, hy - 30 + (i % 2 ? -8 : 2)]);
+      break;
+    case 'braid':   // centre part
+      pts = [...top(PI - 0.1, TWO_PI + 0.1), ...bez([60, hy + 4], [52, hy - 26], [24, hy - 44], [0, hy - 46]), ...bez([0, hy - 46], [-24, hy - 44], [-52, hy - 26], [-60, hy + 4])];
+      break;
+    case 'crop':    // close crop
+      pts = [...top(PI + 0.32, TWO_PI - 0.32, 120, 134), ...bez([50, hy - 34], [30, hy - 42], [-30, hy - 42], [-50, hy - 34])];
+      break;
+    default: return;
+  }
+  ink(polyPath(pts, 10), L.hair);
+}
+
+// A beard (or stubble): a band from the cheeks round the chin, leaving the mouth clear.
+function drawBeard(L, hy, alpha, full) {
+  const pts = [];
+  for (let i = 0; i <= 16; i++) { const a = 0.12 + (PI - 0.24) * i / 16; pts.push([cos(a) * 58, hy + sin(a) * 64]); }
+  for (let i = 0; i <= 12; i++) { const a = PI - PI * i / 12; pts.push([cos(a) * 34, hy + 16 + sin(a) * 20]); }
+  const col = color(L.hair); col.setAlpha(alpha);
+  ink(polyPath(pts, 10), col, full ? { w: 1.8, inkAlpha: 120 } : { line: false });
+  if (full) ink(ellipsePath(0, hy + 16, 36, 9, 14), L.hair, { w: 1.6, amp: 0.3 });   // moustache
+}
+
+function drawOutfit(L, has) {
+  const line2 = (pts, o = {}) => ink(linePath(pts, 12), null, Object.assign({ open: true, w: 2, inkAlpha: 170, amp: 0.5 }, o));
+  if (L.inner) {                                     // cardigan over a shirt
+    ink(polyPath([[-36, -311], [36, -311], [0, -248]], 10), L.inner, { w: 2 });
+    line2([[0, -248], [0, -98]]);
+    noStroke(); fill(L.topDeep);
+    [-220, -184, -148].forEach(y => { ellipse(-8, y, 8, 8); });
+  }
+  if (has('pearls')) {
+    line2([[-34, -311], [-10, -262]]); line2([[34, -311], [10, -262]]);    // lapels
+    for (let i = 0; i <= 10; i++) {
+      const a = PI * 0.12 + (PI * 0.76 * i) / 10;
+      ink(ellipsePath(cos(a) * 36, -318 + sin(a) * 24, 9, 9, 8), C.cream, { w: 1.4, amp: 0.2 });
+    }
+  }
+  if (has('brooch')) ink(ellipsePath(-56, -262, 18, 18, 10), C.mustard, { w: 1.8 });
+  if (has('backpack')) {                             // hoodie: strings, pocket, backpack straps
+    line2([[-12, -306], [-14, -258]], { w: 2.2 }); line2([[12, -306], [14, -258]], { w: 2.2 });
+    ink(rrectPath(-58, -176, 116, 52, 16), L.topDeep, { w: 2.2 });
+    [-1, 1].forEach(s => ink(polyPath([[s * 66, -310], [s * 80, -308], [s * 90, -196], [s * 76, -196]], 10), C.rose, { w: 2 }));
+  }
+  if (has('tote') || (!L.inner && !has('pearls') && !has('backpack'))) {   // open jacket with a zip / lapels
+    line2([[0, -312], [0, -98]]);
+  }
+  if (has('headphones')) {
+    ink(arcPath(0, -314, 46, 0.15, PI - 0.15, 12), null, { open: true, w: 6, col: '#5A4038', amp: 0.3 });
+    [-1, 1].forEach(s => ink(ellipsePath(s * 46, -306, 24, 32, 12), '#6B4A3E', { w: 2.2 }));
+  }
+  if (has('tote')) ink(linePath([[58, -312], [96, -196]], 12), null, { open: true, w: 4, col: '#E3CBA4', amp: 0.4 });
+}
+
+function drawTote() {
+  ink(rrectPath(66, -200, 80, 88, 10), '#F4E3C3', { w: 2.2 });
+  // a tiny cat face printed on the bag
+  ink(ellipsePath(106, -150, 34, 26, 14), C.rose, { w: 1.6, amp: 0.3 });
+  ink(polyPath([[92, -158], [94, -172], [102, -162]], 6), C.rose, { w: 1.6, amp: 0.3 });
+  ink(polyPath([[120, -158], [118, -172], [110, -162]], 6), C.rose, { w: 1.6, amp: 0.3 });
+  noStroke(); fill(INK); ellipse(100, -151, 3, 4); ellipse(112, -151, 3, 4);
+}
+
+function drawCarrier(L) {
+  ink(rrectPath(-84, -206, 168, 100, 18), C.tealDeep);
+  ink(rrectPath(-50, -190, 100, 72, 14), '#E9F3F1', { w: 2.2 });
+  for (let i = 1; i < 5; i++) ink([[-50 + i * 20, -188], [-50 + i * 20, -120]], null, { open: true, w: 2, amp: 0.3, inkAlpha: 200 });
+  [-1, 1].forEach(s => ink(ellipsePath(s * 80, -160, 30, 32, 14), L.skin, { w: 2.2 }));   // hands on the sides
+  // the big red bow on top
+  ink(polyPath([[0, -210], [-38, -232], [-40, -200]], 8), '#D9605A', { w: 2 });
+  ink(polyPath([[0, -210], [38, -232], [40, -200]], 8), '#D9605A', { w: 2 });
+  ink(ellipsePath(0, -210, 16, 14, 10), '#C24E49', { w: 2 });
+}
+
 /* ───────────── hearts ───────────── */
 function burst(c, n) {
   for (let i = 0; i < n; i++) {
@@ -712,7 +1050,7 @@ function watchPointer() {
 
   window.addEventListener('pointerdown', e => {
     update(e);
-    if (pointer.overUI) return;
+    if (pointer.overUI || !catsVisible) return;
     cats.forEach(c => {
       if (dist(pointer.lx, pointer.ly, c.x, c.y - 72) < 72 * c.size) {
         c.bounce = 1;
@@ -729,5 +1067,41 @@ window.flipSign = function () {
   sign.state = 'flipping';
   sign.flipStart = millis();
   sign.flipEnd = sign.flipStart + FLIP_MS;
-  cats.forEach((c, i) => setTimeout(() => { c.happyUntil = millis() / 1000 + 2.5; c.bounce = 1; burst(c, 4); }, 900 + i * 160));
+};
+
+/* ───────────── window.scene: what story.js can ask for ───────────── */
+function wait(ms) { return new Promise(r => setTimeout(r, REDUCED ? 0 : ms)); }
+
+window.scene = {
+  flipSign: () => window.flipSign(),
+
+  // The door swings open, the visitor walks in, the door swings shut behind them.
+  async walkIn(def) {
+    visitor = { def, from: 0, to: 0, t0: millis(), dur: 1, behindDoor: true };
+    swingDoor(1, 700);
+    await wait(650);
+    visitor.behindDoor = false;
+    moveVisitor(1, 2600);
+    await wait(1500);
+    swingDoor(0, 750);
+    await wait(1150);
+  },
+
+  // The reverse: out through the door, which closes after them.
+  async walkOut() {
+    if (!visitor) return;
+    swingDoor(1, 650);
+    await wait(400);
+    moveVisitor(0, 2200);
+    await wait(2250);
+    visitor.behindDoor = true;
+    swingDoor(0, 700);
+    await wait(750);
+    visitor = null;
+  },
+
+  setTalking(v) { talking = v; },
+  showCats(v) { catsVisible = v; },
+  showHideouts(v) { hideoutsVisible = v; },
+  setCatBreeds
 };

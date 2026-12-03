@@ -8,6 +8,7 @@
   --cream: #FFF9F1;
   --sage: #A9C4A1;
   --sage-deep: #8DB387;
+  --rose: #E8A39B;
 }
 
 * { box-sizing: border-box; }
@@ -50,13 +51,20 @@ body {
   filter: url(#wobB);
 }
 
-/* top-left pill */
-.hud {
+/* top-left: day / visit pill and the sound toggle */
+.hud-row {
   position: fixed; top: 24px; left: 24px; z-index: 2;
-  padding: 10px 28px;
-  font-size: 1.3rem;
+  display: flex; gap: 12px; align-items: center;
 }
-.hud::before, .hud::after { border-radius: 999px; }
+.hud { padding: 10px 28px; font-size: 1.3rem; }
+.mute {
+  padding: 8px 20px;
+  font: inherit; font-size: 1.1rem; color: var(--ink-soft);
+  background: none; border: 0; cursor: pointer;
+}
+.mute[aria-pressed="true"] { text-decoration: line-through; }
+.mute:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.hud::before, .hud::after, .mute::before, .mute::after { border-radius: 999px; }
 
 /* pop-up, centred over the scene */
 .overlay {
@@ -112,18 +120,82 @@ body {
 .btn:active { transform: translateY(3px); }
 .btn:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
 
-/* narration box at the bottom */
-.narration {
+/* dialogue box at the bottom */
+.dialogue {
   position: fixed; z-index: 2;
-  left: 50%; bottom: 28px;
-  width: min(760px, calc(100% - 32px));
-  padding: 22px 30px;
+  left: 50%; bottom: 24px;
+  width: min(780px, calc(100% - 32px));
+  min-height: 132px;
+  padding: 26px 32px 22px;
   transform: translateX(-50%);
   font-size: clamp(1.2rem, 3.2vw, 1.5rem);
   line-height: 1.45;
-  animation: rise 600ms ease-out both;
+  cursor: pointer;
+  animation: rise 500ms ease-out both;
 }
-.narration p { margin: 0; }
+.dialogue p { margin: 0; }
+.dialogue.narrator .line { color: var(--ink-soft); font-style: italic; }
+.speaker {
+  position: absolute; top: -20px; left: 28px;
+  padding: 2px 18px;
+  font-family: "Gaegu", cursive; font-weight: 700; font-size: 1.4rem;
+  background: var(--rose); border: 3px solid var(--ink); border-radius: 999px;
+  transform: rotate(-2deg);
+}
+.next {
+  position: absolute; right: 26px; bottom: 10px;
+  font: inherit; font-size: 1rem; color: var(--ink-soft);
+  background: none; border: 0; padding: 4px; cursor: pointer;
+}
+.next:focus-visible { outline: 2px dashed var(--ink); }
+.choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.choice { font-size: 1.15rem; padding: 10px 22px; }
+.choice::before { background: var(--cream); }
+.choice:hover::before, .choice:focus-visible::before { background: var(--sage); }
+
+/* the notepad, top right: lined paper with a red margin */
+.notepad {
+  position: fixed; z-index: 2;
+  top: 24px; right: 24px;
+  width: min(280px, 42vw);
+  padding: 18px 22px 20px;
+  transform: rotate(1.2deg);
+  animation: rise-in 500ms ease-out both;
+}
+.notepad h2 {
+  margin: 0 0 8px;
+  font-family: "Gaegu", cursive; font-weight: 700; font-size: 1.4rem;
+}
+.notepad ul {
+  list-style: none; margin: 0; padding: 0 0 0 14px;
+  border-left: 2px solid rgba(165, 85, 79, 0.45);
+  font-size: 1.1rem; line-height: 1.75;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(1.75em - 1px), rgba(107, 74, 62, 0.18) calc(1.75em - 1px) 1.75em);
+}
+.notepad ul:empty::before { content: "listening…"; color: var(--ink-soft); opacity: 0.6; }
+.notepad li { padding-left: 0.8em; text-indent: -0.8em; animation: jot 400ms ease-out both; }
+.notepad li::before { content: "• "; color: #A5554F; }
+
+/* stub prompt, bottom centre */
+.prompt {
+  position: fixed; z-index: 2;
+  bottom: 24px; left: 50%;
+  width: min(620px, calc(100% - 32px));
+  padding: 16px 26px;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 18px;
+  font-size: 1.15rem;
+}
+.prompt p { margin: 0; flex: 1; }
+.prompt .btn { flex: none; font-size: 1.15rem; padding: 8px 22px; }
+
+@media (max-width: 640px) {
+  .notepad { top: 78px; right: 12px; width: 52vw; font-size: 0.95rem; padding: 14px 16px; }
+  .notepad h2 { font-size: 1.15rem; }
+  .notepad ul { font-size: 0.95rem; }
+  .hud-row { top: 14px; left: 12px; }
+  .hud { font-size: 1.1rem; padding: 8px 18px; }
+}
 
 [hidden] { display: none !important; }
 
@@ -141,7 +213,16 @@ body {
   to   { opacity: 1; transform: translate(-50%, 0); }
 }
 
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(-12px) rotate(1.2deg); }
+  to   { opacity: 1; transform: rotate(1.2deg); }
+}
+@keyframes jot {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .popup, .narration { animation: none; }
+  .popup, .dialogue, .notepad, .notepad li { animation: none; }
   .btn { transition: none; }
 }
