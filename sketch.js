@@ -143,6 +143,18 @@ function layout() {
 
   const spread = min(300, width / S / 2 - 90);
   cats.forEach(c => { c.x = c.slot * spread; c.size = width < 600 ? 0.85 : 1; });
+  anchorNotepad();
+}
+
+// Pin the notepad just to the right of where the visitor's head is when they stand at the counter.
+// (style.css reads --note-x / --note-y; on phones it falls back to the top-right corner.)
+let noteAnchor = '';
+function anchorNotepad() {
+  const x = Math.round(cx + 150 * S), y = Math.round(max(84, floorY - 350 * S));
+  if (x + ',' + y === noteAnchor) return;
+  noteAnchor = x + ',' + y;
+  document.documentElement.style.setProperty('--note-x', x + 'px');
+  document.documentElement.style.setProperty('--note-y', y + 'px');
 }
 
 /* ───────────── hand-drawn toolkit ───────────── */
@@ -375,11 +387,11 @@ function drawShelf(t) {
   ink(polyPath([[x0 + 20, y1 + 16], [x0 + 20, y1 + 40], [x0 + 44, y1 + 16]]), C.wood, { w: 2 });
   ink(polyPath([[x0 + 220, y1 + 16], [x0 + 220, y1 + 40], [x0 + 196, y1 + 16]]), C.wood, { w: 2 });
 
-  // pot + plant
+  // plant + pot: the leaves are drawn first and dip into the pot, so the rim hides their bases
+  ink(ellipsePath(x0 + 40, y1 - 62, 18, 50, 16, -0.45), C.sage, { w: 2.2 });
+  ink(ellipsePath(x0 + 64, y1 - 62, 18, 50, 16, 0.45), C.sageDeep, { w: 2.2 });
+  ink(ellipsePath(x0 + 52, y1 - 70, 18, 56, 16, 0), C.sage, { w: 2.2 });
   ink(polyPath([[x0 + 24, y1], [x0 + 32, y1 - 42], [x0 + 72, y1 - 42], [x0 + 80, y1]]), C.rose, { w: 2.2 });
-  ink(ellipsePath(x0 + 36, y1 - 76, 18, 50, 16, -0.5), C.sage, { w: 2.2 });
-  ink(ellipsePath(x0 + 68, y1 - 76, 18, 50, 16, 0.5), C.sageDeep, { w: 2.2 });
-  ink(ellipsePath(x0 + 52, y1 - 84, 18, 56, 16, 0), C.sage, { w: 2.2 });
 
   // a calico "hiding" behind the books: ears, round sides and tail give it away
   if (hideoutsVisible) {
