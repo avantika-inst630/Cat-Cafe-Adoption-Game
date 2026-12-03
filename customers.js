@@ -116,7 +116,7 @@ const CUSTOMERS = [
         label: 'What’s on your list?',
         reply: [
           { text: 'Number one: okay with kids. My brother Leo is six and loves to hold and hug everything.', note: 'Must be fine with kids (Leo, 6)' },
-          { text: 'Number two: easy to look after. I promised my parents that I'm going to be responsible for taking care of my cat.', note: 'Easy to care for' }
+          { text: 'Number two: easy to look after. I promised my parents that I’m going to be responsible for taking care of my cat, brushing too.', note: 'Easy to brush and care for' }
         ]
       }
     ],
