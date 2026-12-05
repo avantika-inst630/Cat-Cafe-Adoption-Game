@@ -193,6 +193,29 @@ body {
   .hud { font-size: 1.1rem; padding: 8px 18px; }
 }
 
+/* the card over a cat while choosing (story.js positions it above the cat) */
+.cat-card {
+  position: fixed; z-index: 3;
+  left: var(--card-x, 50%); top: var(--card-y, 40%);
+  width: 220px;
+  padding: 14px 18px 16px;
+  transform: translate(-50%, -100%) rotate(-1deg);
+  pointer-events: none;
+  text-align: center;
+}
+.cat-card p { margin: 0; }
+.cat-name { font-family: "Gaegu", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1; }
+.cat-breed { color: var(--ink-soft); font-size: 1.05rem; margin-top: 2px !important; }
+.cat-traits {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+}
+.cat-traits li {
+  padding: 1px 10px; font-size: 0.95rem;
+  background: #F3D9CF; border: 2px solid var(--ink); border-radius: 999px;
+}
+.stars { font-size: 1.6rem; letter-spacing: 0.15em; color: #D99A3A; }
+
 [hidden] { display: none !important; }
 
 .sr-only {
