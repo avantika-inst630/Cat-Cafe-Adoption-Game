@@ -98,6 +98,7 @@ const STATES = {
       game.customer = CUSTOMERS_BY_ID[game.order[game.visit - 1]];
       game.notes = []; game.askedIndex = null; game.cats = []; game.catNames = []; game.roles = null; game.chosen = null;
       updateHud();
+      CafeAudio.setVisit(game.visit, VISITS_PER_DAY);    // the music drifts from morning to evening
       openNotepad(game.customer);
       await window.scene.walkIn(game.customer);
       go('explaining');
@@ -166,15 +167,21 @@ const STATES = {
       const happiness = Match.happiness(breed, c);
       const stars = Match.stars(breed, c);
 
+      const role = Object.keys(game.roles).find(k => game.roles[k] === game.chosen);
+
       window.scene.cheer(game.chosen, stars >= 4 ? 8 : 4);
-      if (stars >= 4) CafeAudio.purr(4, 0.5);
+      CafeAudio.purr(2 + stars, 0.3 + stars * 0.05, true);     // the new cat purrs; happier match, bigger purr
+      if (stars >= 5 || (role === 'best' && stars >= 4)) CafeAudio.aww();
       await say(c.name, reactionLine(c, breed, name, stars));
-      await say(null, `${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}   ${c.name} is ${happiness}% happy with ${name}.`);
+      // the stars appear one at a time, each with a note a step higher
+      await say(null, `${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}   ${c.name} is ${happiness}% happy with ${name}.`, null,
+                { slowChars: 5, slowMs: 340, onSlowChar: i => { if (i < stars) CafeAudio.star(i); },
+                  onSkip: shown => { if (shown < stars) CafeAudio.stars(stars - shown); } });
 
       finishVisit({
         chosen: game.chosen, happiness, stars,
         score: Match.score(breed, c),
-        role: Object.keys(game.roles).find(k => game.roles[k] === game.chosen),
+        role,
         needs: Match.breakdown(breed, c)
       });
     }
@@ -197,6 +204,7 @@ const STATES = {
     async enter() {
       game.customer = null;
       updateHud();
+      CafeAudio.endOfDay();
       const avg = game.results.reduce((t, r) => t + (r.stars || 0), 0) / Math.max(1, game.results.length);
       await say(null, `That's everyone for today! ${game.results.length} cats found their people, with an average of ${avg.toFixed(1)} stars.`);
       hideBox();
@@ -222,7 +230,10 @@ function go(name) {
 let advance = null;      // set while a line is on screen; calling it moves on
 
 // Show a line (speaker null = narration). Resolves when the player clicks on.
-function say(speaker, text, note) {
+// opts.slowChars: type the first n characters slowly (opts.slowMs each), calling
+// opts.onSlowChar(i) as each appears; opts.onSkip(shown) runs if the player clicks
+// through before they're all out. (Used for the star reveal.)
+function say(speaker, text, note, opts = {}) {
   return new Promise(resolve => {
     showBox();
     ui.box.classList.toggle('narrator', !speaker);
@@ -234,9 +245,11 @@ function say(speaker, text, note) {
     announce(speaker ? `${speaker}: ${text}` : text);
 
     let i = 0, typing = true, timer = null;
+    const slow = opts.slowChars || 0;
     window.scene.setTalking(!!speaker);
     const finish = () => {
-      clearInterval(timer);
+      clearTimeout(timer);
+      if (typing && i < slow && opts.onSkip) opts.onSkip(i);
       typing = false;
       ui.line.textContent = text;
       window.scene.setTalking(false);
@@ -244,8 +257,15 @@ function say(speaker, text, note) {
       if (note) addNote(note);
       note = null;
     };
+    const tick = () => {
+      if (i < slow && opts.onSlowChar) opts.onSlowChar(i);
+      i += 1;
+      ui.line.textContent = text.slice(0, i);
+      if (i >= text.length) return finish();
+      timer = setTimeout(tick, i < slow ? opts.slowMs : 26);
+    };
     if (REDUCED_MOTION) finish();
-    else timer = setInterval(() => { i += 1; ui.line.textContent = text.slice(0, i); if (i >= text.length) finish(); }, 26);
+    else timer = setTimeout(tick, slow ? 250 : 26);
 
     advance = () => {
       if (typing) return finish();     // first click completes the line
@@ -367,7 +387,10 @@ ui.flipBtn.addEventListener('click', () => {
 });
 
 // The scene tells us when a cat is hovered or clicked.
-window.addEventListener('cat-hover', e => showCard(e.detail));
+window.addEventListener('cat-hover', e => {
+  showCard(e.detail);
+  if (e.detail && game.state === 'choosing') CafeAudio.hoverPurr();   // the cat you look at purrs back
+});
 window.addEventListener('cat-picked', e => { if (pickCat) pickCat(e.detail.breed); });
 
 ui.next.addEventListener('click', e => { e.stopPropagation(); if (advance) advance(); });
